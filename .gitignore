@@ -1,0 +1,12 @@
+# Keep account storage, uploaded designs, keys and database backups private.
+.fourbag-private/
+.env
+.env.*
+*.sql
+*.sql.gz
+*.log
+*.pem
+*.key
+*.bak
+.DS_Store
+Thumbs.db

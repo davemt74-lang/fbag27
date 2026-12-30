@@ -1,0 +1,898 @@
+FOURBAG R21  /  DIRECT PLAY, THROW CALIBRATION AND BAG STUDIO
+
+UPDATING A COURT THAT IS ALREADY INSTALLED
+
+1. Finish any games and back up the site, private folder and database.
+   Extract all nine public files together in your existing Fourbag
+   document root. The ZIP has no enclosing folder. Remove the public
+   copy of the ZIP after extraction.
+2. Leave .fourbag-private and the fourbag16_ tables in place.
+   Keep the current storage settings. R16 through R20.2 installations
+   need no database changes or second install.
+3. Close old controller tabs. Hard-refresh the desktop court, confirm
+   R21 in its tab title and create new player links. If your host
+   caches HTML, clear the cached index.html and phone.html as well.
+   Scan the new QR for each player. Keep these links private.
+
+FIRST INSTALL
+
+On fourbag.com, start at https://fourbag.com/install.php after upload.
+If you put the game in a subfolder, use that folder before /install.php.
+
+BEFORE UPLOAD
+
+1. In cPanel, create an empty MySQL database and a dedicated MySQL user.
+   Assign this user to that database with SELECT, INSERT, UPDATE, DELETE,
+   CREATE and REFERENCES. Keep the full database name and full username,
+   including any account prefix. Keep the MySQL password private.
+2. Enable PHP 8.1 or later with PDO MySQL and file sessions. Use HTTPS.
+   Keep the site private during installation. The installer accepts
+   the first successful local database setup until an admin exists.
+
+UPLOAD THE COMPLETE PACKAGE
+
+1. Find the document root assigned to fourbag.com in cPanel. The exact
+   folder depends on your hosting account. Back up existing files there.
+2. Place all nine files directly in that folder, together.
+
+   install.php       Installation wizard
+   index.html        Game and administration
+   phone.html        Player controller
+   accounts.php      Accounts and player data
+   mysql.php         Table definitions and database storage
+   phone.php         Phone pairing and motion
+   live.php          Spectator rooms
+   bag-art.php       Bag artwork, generation and design credits
+   Start-Here.txt    This guide
+
+   If you uploaded the ZIP, remove the public ZIP after extracting it.
+   There is no additional Fourbag folder inside the archive.
+
+RUN THE TWO-STEP INSTALLER
+
+1. Open https://fourbag.com/install.php in your browser. Start with
+   localhost. Enter the full database name, MySQL username and MySQL
+   password. Choose Test connection. This verifies access before any
+   Fourbag tables are created. For a local TCP connection choose
+   127.0.0.1 and the appropriate port. The default is 3306.
+2. Choose your first Fourbag administrator username. Enter a separate
+   admin password twice. Use at least 12 characters, up to 72 bytes.
+   Leave Allow players to create accounts checked for open signups,
+   or clear it to keep registration closed. Choose Install Fourbag.
+
+The installer creates and verifies the ten tables, stores the connection
+details outside the public website, signs you in and locks installation.
+You do not need to import SQL or edit configuration files. Choose Open
+Fourbag. Under Admin > Database, check for MySQL connected. You can
+remove install.php after success. Leave the other files in place.
+
+IF AN INSTALL STEP STOPS
+
+- A missing PDO MySQL message means this domain needs pdo_mysql enabled.
+- For access denied, check the two full cPanel names and the user grant.
+  With localhost, the installer tries the MySQL socket first, then
+  127.0.0.1 if the socket is unavailable. Select 127.0.0.1 directly
+  to use a custom TCP port.
+- Finish the second step within 15 minutes of testing. If it expires,
+  choose Back and test again. Fix missing privileges on the same database
+  and retry. After an interruption, use the original database and host.
+  If an admin was already saved, enter that same admin login to finish.
+- If the installer says Fourbag is installed, sign in on the court.
+  Installation cannot overwrite an existing account store.
+- By default PHP creates .fourbag-private above the web root. This is
+  automatic. If storage is unavailable, the host can set FOURBAG_ACCOUNT_DIR
+  to a writable private absolute path outside all public folders with
+  permissions 0700. Use one directory per site. FOURBAG_PRIVATE_DIR can
+  specify an existing private temp folder for phone and spectator rooms.
+- After install, back up the database and private folder together.
+  Never put the private folder or its credentials inside the website.
+
+R21  /  CHECK A PAIRED COURT
+
+1. Connect both devices to the same Wi-Fi. Start a Phone game over
+   HTTPS and scan a fresh QR code. Choose a saved player or join as a
+   guest. Keep the phone awake and the court in the foreground.
+2. Check the label on each phone. Direct means the two browsers have
+   a WebRTC data connection. The court shows Direct · Live. The server
+   still checks the room and handles accounts, stats and spectators.
+   No microphone or video stream is needed for the connection.
+3. If you see Relay, the server carries the throw. Play can continue
+   online. Guest networks that isolate devices, some browser privacy
+   settings and separate networks can prevent a direct connection.
+   The game tries again automatically. Each phone has its own route.
+4. For a short outage, leave both pages open and Wi-Fi connected.
+   An established Direct link can keep sending practice motion, Grip
+   and releases even when the website is unavailable. Direct · Local
+   means this path is active without the server. The desktop runs the
+   physics and scoring. Relay-only phones need the server. Local court
+   controls remain available on the loaded game.
+5. Wait for the normal connection and save status before leaving.
+   The court retries pending game results and accepted calibrations.
+   The pending queue depends on this browser tab and its storage.
+   Closing the tab or clearing site data can lose unsaved changes.
+   Restore service promptly. A phone room can expire after an hour
+   without server contact. Initial loading, new QR links, sign-in,
+   spectator updates, saved artwork retrieval and image generation
+   need the server. This is not an offline cold start.
+
+R21  /  TRY THE MOTION CHANGES
+
+Start with Phone, Realistic, 15 ft and a 60 degree board. Enable motion
+and set your starting pose. Pay attention to the lead knee, torso,
+shoulder and opposite hand during a free swing. The game estimates
+these movements using the phone and the player's profile. A wrist
+motion estimate and a short lag of the simulated 4 oz bag affect
+release. Lifting your thumb during forward motion carries the bag.
+A stop or reversal can drop it short. Always keep hold of the phone.
+
+Choose Calibrate before play and Power curve · 3 throws. Hold Grip
+each time. Swing gently, then normally, then firmly. Lift only your
+thumb at the usual release point. Confirm the set to save. Try again
+if speeds are too close. The curve relates your speed to effort for
+this hand. It preserves existing baseline measurements. Aim and arc
+still matter. The game does not guarantee a hit at any distance.
+You can also train from My players or Setup > Player calibration.
+Quick and Advanced remain available. See Tune throw distance below
+if a consistent tendency to fall short remains.
+
+In Setup, turn on Live and practice arcs. If released estimates first
+contact from your current motion. A free swing can also give a full
+practice forecast without spending a bag. Only the settled match
+throw counts. Open Details by the energy meter and find Throw coach.
+Compare hits and misses uses up to 12 comparable throws for the same
+player, target, hand, input, mode and court settings. Build a history
+of both outcomes for a useful comparison.
+
+R21  /  BAG STUDIO
+
+Choose My players, select a saved player, then open Bag studio. The
+same button is in Edit & design. On a signed-in controller, look for
+Bag studio when choosing a player or under My player. The shortcut
+opens a separate tab. Return to the controller when finished.
+
+Choose Create with AI. Describe an original design, choose a JPEG,
+PNG or WebP reference, or do both. Check the preview, then generate.
+The browser resizes a reference before sending it. Generation shares
+the description and optional reference with OpenAI. Use artwork you
+have the right to share. The site saves the resulting square print.
+Closing the window does not cancel a submitted request. If the host
+times out, check My designs before generating another version.
+
+Each signed-in account starts with three designs shared across its
+players. One successful saved image uses one credit. A pending request
+holds one credit. A failed generation releases it. Interrupted requests
+can take about four minutes to clear. Choose Equip bag for this player.
+Equip, switch and return to the standard bag as often as you like.
+The equipped print appears on the court, including in hand, in flight
+and at rest. You can equip the same design for multiple players. The
+host gets only the equipped image for a visiting player. Spectator
+links keep the standard bag. For a visiting player, equip before
+joining if the browser prevents communication between tabs.
+
+At zero credits the player keeps all saved designs. To add credits,
+an administrator opens the person's account in Accounts, enters a
+number under Grant AI bag design credits and chooses Grant credits.
+There is no checkout or automatic charge to the player.
+
+ADMIN  /  TURN ON IMAGE GENERATION
+
+The game works without an API key. In Admin, open AI bag designs >
+Settings. Save a dedicated OpenAI API key with image access. You can
+also set FOURBAG_OPENAI_API_KEY in the server environment. That takes
+precedence over a saved key. FOURBAG_IMAGE_MODEL optionally overrides
+the default gpt-image-2.5-flare. The server uses the Images API for
+generation and edits. Enable outbound HTTPS to api.openai.com, PHP
+cURL or secure HTTPS streams, POST bodies of at least 2 MB and enough
+time for a request of up to 145 seconds. The public files contain no
+credentials. Keep PHP error display off on the public site.
+
+Free refers to the player's allowance. The site's OpenAI account pays
+for API use. Review signups, provider usage and budget settings before
+opening registration. Remove a saved key or unset the host key to
+pause generation. If both were configured, remove both. Previously
+saved designs will still work.
+
+Back up .fourbag-private/bag-art with the rest of the private folder
+and MySQL. It contains account design records, images and any key
+entered through Admin, even on MySQL courts. Keep this backup private.
+
+MY ACCOUNT AND MY PLAYERS
+
+Your username signs you in. A player name appears on the scoreboard.
+An account can have up to 32 active players. Each keeps its own design,
+throwing hand, calibration and game history. Signing in on a visiting
+phone shares your selected player with the court. Your account menu
+and other players stay private to you.
+
+On the home screen choose My players. During a game open the profile
+at the top right, then choose My players, My account or Setup. Admin
+tools are available to administrators. The menu pauses phone control.
+Close any open panels to resume throwing.
+
+Choose Create player or select a saved player and choose Edit & design.
+Rotate the preview and set the character, hand, height, arm span, build,
+outfit, mesh color and throwing style. Choose Save player. Edits to a
+saved design appear in the next match. Signing in during a game keeps
+existing phone seats in place. Pick a saved player when starting a new
+game to record that player's stats.
+
+TUNE THROW DISTANCE
+
+Choose your top-right profile > Setup > Motion release speed. This
+setting changes how far a motion-controlled throw carries at a given
+effort. A percentage changes launch speed. The change in distance
+depends on release angle, rotation, drag and the height of your hand.
+
+Realistic starts at +3% and Assisted at +2% over the previous speed.
+Zero restores the prior speed. Reset restores the new mode default.
+If your normal swing still lands short at 15 ft, try increasing the
+setting one percentage point at a time. Start in Throw Lab or warm-up.
+Keep your normal swing and lift your thumb while moving forward.
+A stopped or reversed Realistic swing can still drop at your feet.
+
+The adjustment ranges from -10% to +15%. Each player has a separate
+setting for each mode during the match. It stays with a resumed match.
+A new match starts with the defaults. Saved calibrations stay intact.
+Touch input, camera input and direct desktop throws are unaffected.
+
+QUICK PHONE CHECK
+
+1. Choose Throw Lab or select Phone during match setup. Use HTTPS on
+   both devices. Keep the court tab visible. Scan the new QR code,
+   sign in and join, or play as a guest. Once all invited phones are
+   connected, the new pairing panel closes. If you choose a guest on
+   the desktop or reopen Manage phones, choose Back to court.
+2. On the active phone tap Enable motion and allow sensor access. Set
+   the starting pose. Keep a firm hold of the phone. Swing gently
+   without Grip. Check for Direct or Relay on the phone and the moving
+   thrower on the desktop. These practice swings spend no bags.
+3. The board scales with throwing distance and angle. The trace shows
+   your current aim. The target label shows the nearest shelf and
+   the offset from its center. Forecast is a practice prediction.
+   Result comes from the court simulation after a bag settles.
+4. For a scored throw in a match, hold Grip, swing forward and lift
+   only your thumb. Never release the phone.
+5. During a short interruption leave the same player link open.
+   Retry connection checks again. A message identifies a hidden tab,
+   open panel, another player's turn or an interrupted relay. If you
+   see Check court, verify that the match tab is visible and on the
+   correct turn. If there are no readings, check sensor permission
+   and tap the motion button again. Touch control is still available.
+
+FIRST TEST  /  ABOUT FIVE MINUTES
+
+Choose Phone and Realistic at 15 ft with a 60 degree board. Choose a
+saved player or sign in from your phone QR. Keep a secure grip on the
+phone and clear the swing area. Use a wrist strap if available. Release
+your thumb only. Never throw or let go of the device.
+
+1. Select your throwing hand, character and style in My players or under
+   Character and throwing style on the phone. Automatic uses the saved
+   measurements and the step setting. Standing keeps the feet planted.
+   Stepping advances the lead foot. Pendulum lengthens the swing.
+   Compact keeps a shorter, bent-arm motion.
+2. Tap Enable motion on the phone and set your starting pose as described
+   below. This measures your current grip angle for this session.
+   For a personal baseline choose Calibrate before play. Quick uses three
+   ordinary throws. Advanced uses six in order, two normal throws, one
+   gentle, one firm, one high and one low. Aim at the center. For Advanced
+   on the phone, hold Grip, swing and lift your thumb on each attempt.
+   Free swings preview the motion without recording an advanced throw.
+   Confirm the set to save it to a signed-in profile. A guest keeps it
+   for the game. Quick calibration remains available.
+3. Optional camera. From Track, turn on the player camera and return to
+   the court. Keep the body and feet in frame. A sufficiently clear pose
+   during calibration can add stance, stride, turn and knee bend estimates.
+   Keep the same hand and input through each set. Recalibrate from Setup
+   when you want to replace a set. Phone-only play estimates the body
+   from the phone and available profile settings.
+4. Warm up first gives you unscored bags. Move without pressing Grip to
+   check the wire mesh. Grip during a backswing and lift your thumb as
+   the arm moves forward. Try a lower release and a higher one. The
+   displayed arm speed, release efficiency and bag energy are estimates.
+   Efficiency is a score based on alignment, forward motion and timing.
+   Use Motion diagnostics to check signal quality.
+5. Compare a gentle toss and a firmer one. The reconstructed hand sets the
+   launch origin. Rotation affects bag spin and tumbling. The player keeps
+   moving after release. Later wrist motion cannot steer a bag in flight.
+   The between-bag pickup can be interrupted by the next swing. Reduced
+   motion skips pickup. The camera is optional for phone play.
+6. Open Details by the energy meter or Throw Studio from the scorecard.
+   Choose two throws from the same player, hand, mode, distance and board
+   angle. Compare a previous throw or the best earlier throw. Gold shows
+   the comparison. Scrub, step 1/60 second, use 1/8 speed, or jump to the
+   backswing, release or contact. Switch Height to Aim for an overhead view.
+   Both clips line up at release. Phone motion reconstructs the swing.
+   The release and follow-through can include locally tracked camera poses.
+   These clips are kept in this tab, up to 128 per match, and clear on
+   refresh. Camera footage is separate from the simulation replay.
+
+STARTING POSE  /  PHASE 1
+
+Tap Enable motion on your phone and allow access. The starting pose is a
+reference for the way you hold this phone today. It is separate from
+your saved player calibration. Set it again for a new Motion session.
+
+1. Face the board. Choose Arm down. Tap Start countdown. In the three
+   seconds before measurement, relax your throwing arm straight down
+   at your side. Face your palm and screen toward the board with the
+   top of your phone pointing down. Keep a secure hold throughout.
+2. Stay still for one second. Wait for confirmation. If the phone moves,
+   steady it and try again. Grip is locked during setup. The phone can
+   check stability. It cannot tell whether your elbow is straight.
+3. If that position is uncomfortable, select Comfortable. Sit or stand
+   and use a relaxed screen-up hold with the top edge toward the board.
+   Skip for now keeps the ordinary phone controls. Use the arm icon to
+   redo the pose and the crosshair for small aim adjustments.
+4. Swing gently without Grip. Look for Set, backswing, forward drive,
+   release and recovery in Throw Lab. Check the motion from Side.
+   The starting pose is your zero. It never starts a scored throw.
+
+WHAT CHANGED IN R20
+
+1. Motion follows the hand through holds, reversals and the finish.
+   The court briefly predicts movement between incoming readings.
+   Prediction fades if packets stop or the swing changes direction.
+2. The estimated shoulder, elbow, wrist and hand move as a connected
+   arm using player proportions and motion history. Phone readings
+   alone cannot determine a unique elbow angle or complete body pose.
+3. The wire mesh shifts balance through the hip, torso and free arm.
+   Compare standing and stepping styles. The game models the stance
+   from settings and pose estimates. A phone cannot detect foot contact.
+4. In Realistic, speed depends on carried momentum as well as drive.
+   A pause or reversal can take the launch down to zero forward speed.
+   Lifting your thumb on a stopped, armed throw can still spend a bag.
+5. The hand path near release influences launch angle. Wrist roll,
+   spin and grip affect the virtual 4 oz bag as it leaves the fingers.
+   After thumb lift the bag travels independently of follow-through.
+6. Choose Learning in Throw Lab to opt in. Throw three steady practice
+   bags with Grip at the same target. Free swings, scored throws, poor
+   readings and stops do not train the profile. Review and accept a
+   starter baseline or selected updates. On compatible sets, a change
+   moves a quarter of the way toward your recent median. Separate sets
+   apply by player, input and hand. A signed-in profile keeps approved
+   changes. Guests use them in this match. You can restore measurements
+   or a previous set while its history remains in this match tab.
+7. Optional cameras help estimate body position. In Track, start Player
+   and then Second player camera with a different device. Show the same
+   player, shoulders, hips and throwing hand. The court aligns recent
+   poses using the torso and combines joints by visibility. Old or lost
+   views fall back to the available signal. These are estimates, without
+   hardware camera synchronization. A board camera in Phone mode is
+   for observation. Use Real board to score physical landings. The
+   optional second player view is for tracking, outside the recording.
+8. Start Throw Lab from the opening screen. The default is a solo Phone
+   practice using Realistic. Turn on Teach me for one cue per throw.
+   Paths shows the current hand path in teal and the prior one in gold.
+   Move without Grip to see a practice arc and landing estimate after a
+   complete forward swing. Use Setup > Live and practice arcs to hide
+   it. Select Compare after a throw to inspect timing and slow playback.
+   Use the same setup for two throws to compare them at release.
+
+RELEASE GUIDE AND DIAGNOSTICS
+
+Blue means backswing, yellow is acceleration, green is your estimated
+release window, orange is late and red means braking. The phone shows
+the cue locally with Motion. Look for the same guide in the court meter.
+The personal half-window is 9.5% of typical forward swing duration,
+limited to 22 through 48 milliseconds on each side. A signed timing
+reading is negative for early and positive for late. Allow for network
+delay on the court. In Throw Studio, replay a throw to inspect wrist
+and arm motion at reduced speed.
+
+Motion diagnostics includes a JSON download with sensor age, estimated
+relay transit, animation lead, packet jitter, release phase and braking
+when available. These estimates depend on the phone, camera and network.
+The momentum and efficiency percentages describe simulated motion.
+They do not measure force. Compare against physical throws before relying
+on speeds or trajectories. To measure end-to-end delay, film your thumb
+and the screen together and count frames to separation.
+
+The phone connection carries a bounded pose path and up to about
+560 ms of follow-through. Late updates cannot create another bag. Local
+replay uses normalized poses. Spectators see a simplified pose. Account
+calibration stores summaries. Motion capture video is a separate option.
+
+OPTIONAL MIGRATION FOR EXISTING FILE-BASED COURTS  /  ADMIN > DATABASE
+
+Skip this section for a fresh installation with install.php.
+This switch is available only to an existing file-based administrator.
+Use a quiet period without active games. The first switch is optional.
+The ZIP includes the schema installer. The hosting account provides MySQL.
+
+1. In cPanel create an empty MySQL database and a dedicated database user.
+   Assign the user SELECT, INSERT, UPDATE, DELETE, CREATE and REFERENCES on
+   that database. Enable PDO MySQL for this domain. Use InnoDB and utf8mb4.
+2. Open Admin > Database. Enter the full database and user names including
+   any cPanel prefix, then the database password. Try localhost first.
+   Use 127.0.0.1 for local TCP if required. For an external managed server,
+   the host must configure FOURBAG_MYSQL_HOST, FOURBAG_MYSQL_PORT and the
+   trusted certificate file FOURBAG_MYSQL_CA in the PHP environment.
+3. Choose Test connection. Check the counts, including archived players.
+   Results count each player's match entry. Old matches beyond R15's
+   detailed history still have their stats and duplicate protection.
+   Enter your Fourbag admin password and choose Enable MySQL. The preview
+   expires after ten minutes. The installer creates ten fourbag16_ tables,
+   copies the data in a transaction and reads it back before activation.
+   This migration requires no separate SQL import.
+4. Wait for the verified confirmation. Reload Admin > Database to confirm
+   MySQL connected. Check a profile and a saved court. The active backend
+   now owns accounts, profiles, settings, calibrations, results, venues,
+   staff and the live court list. PHP sessions, rate limits, pairing and
+   spectator rooms still use separate private storage.
+
+BACKUP AND RECOVERY
+
+Keep mysql.json, mysql-site-key and mysql-required private. mysql.json
+contains database credentials. Never upload or send it with a support
+request. Back up the MySQL database and private directory together while
+account writes are paused. For a migration from files, the original JSON files stay as a snapshot
+of the switch. They do not receive later changes.
+
+If the connection fails before activation, check the host, database name,
+password, privileges and source records and test again. An unrelated site's
+Fourbag tables cannot be adopted. A SQL interruption after activation stops
+account access. Restore the connection and matching private configuration.
+Do not remove the guard file or reinstall R15 over a live MySQL site.
+If activation stops after the SQL commit, preserve the private files and
+database. If mysql.json is present but mysql-required is missing, verify
+the database and installation key before restoring the matching marker
+from mysql-site-key. Restore from a consistent backup for disaster recovery.
+
+RUN A VENUE
+
+Choose Venues to save the theme, line distance, angle, a six-character
+letter or number mark and an accent. Assign existing accounts under Court
+staff. Run each court in its own host tab. In a signed-in match Live courts
+is on by default and can be unchecked in setup. Guests can play privately.
+
+Use Admin > Live courts for the site, or Venues > Live courts for assigned
+games. Find a court by venue, court or player. Cards show the active player,
+turn, scores, input and connected phones. Operators can pause, resume or
+end a game. End disconnects controllers and abandons the unfinished game.
+Updates take a few seconds. After 15 seconds without a host update controls
+are unavailable. After 90 seconds the game leaves the list.
+
+Choose Setup > Venue display for the court screen. A separate TV can use
+the read-only spectator link and choose Display. Exit to regain controls.
+Pick a build, outfit and color under Players or from a player phone. Rotate
+the 3D preview in Players. GLB export retains shape and color with a generic
+wire mesh. The in-game clothing pattern is specific to the live renderer.
+
+CHECK A PHONE THROW
+
+Start with Phone, Realistic, Warm up first, 15 ft and a 60 degree board.
+Keep your phone secure. Release your thumb only. Tap Enable motion on the
+phone. On the court choose Setup > Motion diagnostics or the pulse icon.
+A free swing previews movement. Use Grip to throw three unscored bags at
+your usual effort. These throws are separate from profile calibration.
+
+The display reports browser motion events per second, the longest recent
+gap, separate phone and court round trips to the relay, camera visibility
+and estimated early or late release. Visibility is a landmark confidence
+estimate. Relay round trips do not measure total movement-to-screen delay.
+Readings under 20 Hz or gaps over 120 ms are excluded from tuning. If the
+samples vary too much, keep practicing. After three consistent releases,
+Apply suggestion adjusts launch speed by up to 10% and release timing by
+up to 45 ms. Reset removes the adjustment. Tuning is local to this player
+and setup in the current match and clears on refresh. Profile calibration
+is saved separately. Scored throws do not train the adjustment.
+
+Save diagnostics downloads fourbag-motion.json with up to 12 recent throws
+for this seat, settings and sensor summaries. It excludes names, account
+credentials and video. It is not sent to spectators or uploaded for review.
+For a field comparison use the same phone, throw line and board angle with
+camera tracking off and on. Save the two diagnostics files separately.
+
+PHONE THROW WALKTHROUGH
+
+1. Choose any mode and Phone. Select Assisted or Realistic. For a first
+   comparison use a 15 ft court, a 60 degree board and Warm up first.
+   Assisted starts with a speed for the current aim and distance.
+   Realistic uses a fixed 15 ft reference. Aim does not increase speed.
+   Your forward swing, release direction, phone tilt and rotation set
+   the flight. A short toss can land on the floor. Switch modes between
+   bags under Setup. Touch dragging is available without motion sensors.
+2. Add optional height and fingertip-to-fingertip arm span in inches
+   under My players, or when creating a profile on the phone. A blank span
+   uses your height. The model uses 69 inches if height is blank. Extreme
+   arm proportions are limited to keep the skeleton stable. New settings
+   apply on the next match. Step into throws is optional under Setup.
+3. Choose Quick or Advanced under Calibrate before play. Existing sets
+   remain available. Recalibrate after older versions for the new speed, tempo,
+   backswing and wrist comparisons. Return to neutral between swings.
+   In Quick, a free swing can be counted. Holding Grip
+   through the swing and lifting your thumb at your usual release is
+   another way to calibrate. Keep the phone firmly in hand.
+4. For a combined view, connect the phone first and close pairing.
+   Choose Track on the court, start the player camera, then choose Play
+   with camera. Keep shoulders, hips and throwing wrist in view. Include
+   both feet for lower-body tracking. Linked means a body is detected.
+   Phone only is the fallback when landmarks disappear. Use Track to
+   stop the camera. Grip always decides the throw in Phone mode. Choose
+   Real board separately for physical bag detection and scoring.
+5. Practice without pressing Grip. When ready, press Grip, swing, then
+   lift only your thumb. The wireframe blends the measured phone swing
+   with the camera pose if available. Follow-through affects the player
+   after release. The launched bag stays on its own trajectory.
+6. Use Details or Scorecard > Throw Studio after two throws.
+   Scrub the replay, jump to release, switch views or choose a slower
+   playback rate. The gold ghost shows the previous best for this player,
+   hand, input, throw setting, board angle and distance. It ranks by
+   points, intended zone, then distance to aim. Compare arm speed,
+   timing, apex, spin, aim error and your personal baseline.
+
+WHAT THE MEASUREMENTS MEAN
+
+The phone estimates your hand movement from short windows of motion.
+Speed, timing and body position are estimates. Pitch, wrist roll, and
+forward movement establish the release phase. A longer pause by itself
+does not raise the arc. Realistic gives the same power the same launch
+speed at every distance. Assisted helps with range. Profiles normalize
+the usual effort and arc for that hand and input. Camera-only Motion
+and physical-board scoring continue to use their own controls.
+
+The 4 oz bag deforms in the hand, in flight and on contact. It can slide,
+fold over an edge, knock a bag off or rest on a supported stack. The host
+rechecks support after the bags settle. This model still needs comparison
+to real bags, different phone models and individual throwing styles.
+
+A replay reconstructs the throw from normalized phone samples and the
+simulated bag path. No camera footage is needed. The last 128 clips stay
+in this tab for the current match. Starting another match or refreshing
+clears the clips. Numeric measurements stay on the current scorecard.
+Spectators do not receive body dimensions, landmark data or detailed
+calibration. Only pair with courts you trust.
+
+START A GAME
+
+Choose a mode, a court and one to four players. Open court uses the
+regular adjustable lane. New venues start at 15 ft and 60 degrees.
+A saved court sets its own starting distance and board angle. Select
+a control and use a saved profile, a guest or QR sign-in on each phone.
+
+Check Warm up first for up to four unscored bags per player. Optional
+selected calibration comes first and measures the selected input.
+Warm-up then uses your regular throwing controls. Skip player passes
+to the next practice turn. Start game ends warm-up for everyone.
+The first player begins scoring on a clear board. Phone pairings,
+calibration and court settings stay in place. Practice landings do not
+count in game history. A recording made during warm-up ends separately.
+
+The court shows the last landing and bag slots for the turn. In 10 Frame
+the cue tracks uncovered shelves and bonus throws. In 35 High it updates
+the points needed to win by two. In Astro it shows target order and wild
+positions. Review a completed turn during the scoreboard transition.
+Play again opens setup with the same mode, player count and court.
+A rematch gets a new scorecard. Visiting players sign in with new codes.
+
+The original wireframe characters now shift their weight, turn their
+shoulders, balance the swing with the other arm and follow through.
+Try a slow practice swing in Motion without pressing Grip. Use Track to add the player camera during a Phone match.
+
+VENUES AND COURTS
+
+Open Venues from the home screen or player setup. Name a venue and court.
+Set the throw line from 8 to 25 ft and board angle from 46 to 72 degrees.
+Try the 3D room previews. Classic is an indoor hall, Pacific a waterfront
+deck, Sonoran a desert terrace and After dark an arena. Choose Save & use
+court. Reopen Venues and use the dropdowns to add a court or another
+venue. Changing the venue name renames it for every court there.
+Removing the last court removes that empty venue. Saved game history and
+matches already underway keep their original names and settings.
+
+Sign in as organizer before creating venues to save them to that account.
+When signed out, venues stay in this browser. Local changes do not copy
+to an account on sign-in. Court and venue names appear to players and
+spectators, so choose public display names.
+
+To assign staff, open a saved court while signed in as its owner. Expand
+Court staff, enter the existing player's exact Fourbag username and select
+Assign. Repeat for each court they should run. Staff sign in on the host
+screen and choose their assigned court under Venues or in match setup.
+Reopen Venues to refresh new assignments. Staff can run games without
+owner credentials or permission to change the saved configurations.
+Remove access from Court staff. A fresh game rechecks delegated access.
+An ongoing game keeps its settings. These controls are separate from
+site administrator access and from player QR links.
+
+ADMIN AND PLAYER ACCOUNTS
+
+The first administrator chooses whether to open player registration.
+Use Admin on the home screen to close or reopen signups, search accounts,
+view player and match counts, suspend or restore access, and issue a
+single-use password reset code. Give the code to that user privately.
+They can choose Forgot password and enter it within 15 minutes. Suspended
+accounts retain their data. Owner recovery instructions are available in
+Forgot password. Use the private owner-recovery.txt file only during recovery.
+
+JOIN FROM YOUR OWN PHONE  /  LIVE EDITION
+
+1. On the court choose a game, 1–4 players and Phone. Leave the player
+   fields blank for people signing in by QR. Choose Pair phones, then
+   Create player links. A signed-out court works too.
+2. Each player scans their own code, signs in or creates an account, then
+   selects a player and chooses Join court. New players can choose a name,
+   character and throwing hand on the phone. If already signed in, check
+   the username and player before joining. Use Sign out to switch users.
+3. The next code appears automatically. Select a player on the court to
+   show their code again. To skip an account, choose Play as guest on
+   the phone or Use a guest on the court. Only one spot per profile.
+   A saved player chosen directly on the host uses that court account.
+   Their code goes straight to Grip. Change the dropdown to Phone or guest
+   before starting if they want to use their own phone account instead.
+4. If pairing stays open, choose Back to court. Leave Calibrate before
+   play unchecked to reuse a saved set. Choose Setup > Player calibration
+   between throws to record a replacement. Phone Motion, Touch and Camera
+   have separate sets. Hold onto the phone and release only your thumb.
+5. Open the phone account button for Stats & recent games. After
+   the game, wait for the court's save confirmation before closing it.
+   Each selected profile gets one result, even if the player has already
+   put their phone away. Guest and practice games do not add to stats.
+
+Join courts you trust. The court receives your player name, character,
+hand, equipped bag, optional body dimensions and that hand's calibration. It can save one result for this match
+and accepted calibration sets. It supplies the actual score, including
+manual corrections. Passwords, account details and past game statistics
+stay off the host display and spectator links. Signing out on the phone
+does not retract permission to finish saving this game.
+
+If disconnected, rescan that same code and choose the same profile.
+This replaces that player's earlier controller. A host refresh in the
+same tab can resume the match. Keep the host tab open during play.
+Disconnect all phones ends those links. After disconnect, finish and save
+within one hour. Create a fresh match and codes to switch accounts. A
+match in progress stays on the original court. Only finished games and
+accepted calibrations follow you across courts using this same Live
+installation. Separate websites and offline games have separate records.
+
+PLAYERS AND GAME STATS
+
+Open My players on the home screen to add a name, character and throwing
+hand. Select a profile from the Guest dropdown in player setup, or choose
+Save player to create one in place. Choose each player once. Edit player
+updates their defaults. Archive removes a profile from the selection list.
+
+Finished 10 Frame, 35 High and Astro matches update the profile once.
+All game stats includes wins, ties, solo games, points, total bags, hits,
+bonus hits, spares, strikes and best scores. Hit rate is the share of
+bags on scoring zones. Solo games contribute to the totals separately
+from competitive wins. Astro points are bag points. The winner still
+depends on letters. Recent games shows the most recent 20 results.
+These stats come from the court and can include manual real-board scores.
+
+RECALIBRATE AT ANY TIME
+
+Open My players, select a profile and choose Phone or Camera. This separate
+calibration session leaves the paused scorecard intact. It ends existing phone and
+spectator links. For a connected match, keep the court open instead and
+choose Setup > Player calibration between throws. Choose Phone or Motion
+camera and select Recalibrate. Review the set, then Apply & resume.
+Try again replaces the pending samples. Cancel keeps the old settings.
+The game keeps the current turn, score and bags. Use new links if the
+court had to start a separate phone room. An accepted set updates only
+the matching player, hand and input. Phone Motion, Touch and the thrower
+camera can each have their own saved calibration for each hand.
+Select a saved player next time and leave Calibrate before play unchecked
+to load the matching calibration automatically. Guests keep it for this
+game only. Camera measurements and phone-based flight are estimates.
+
+PAIR A PHONE
+
+1. Pick a game and player count. Phone sign-in can fill in player details.
+   Right is the default. Each player keeps their own stance and Grip side.
+   Choose Phone in player setup. Motion in that menu is for a separate
+   thrower camera. Enable motion on the phone uses its sensors.
+2. Start the match and choose Create player links. Select each name and
+   scan that player's QR code. Keep player links private. Go live creates
+   a separate read-only spectator link. Create new codes for a new game.
+3. If needed, choose Back to court. Keep the court visible and close any
+   setup panels. Only the active player's phone can steer the wireframe.
+   Manage phones lets you reconnect or close the room.
+
+CALIBRATE BEFORE PLAY
+
+1. Select Phone or Motion in player setup. Under Calibrate before play,
+   check individual names or Select all. Leave everyone unchecked to skip.
+2. Choose Start calibration. For phones, create player links as usual and
+   choose Back to calibration on the court. On a single device, choose
+   Try Grip on this device. For camera Motion, start the player camera.
+3. In Quick, repeat your normal swing three times at the center shelf.
+   Allow Motion and set your starting pose. Pause at rest, swing back
+   and through, then return to rest. You don't need to press Grip. If
+   you prefer, hold Grip and lift your thumb at release. Keep a firm
+   hold on the phone. Use a wrist strap and leave space around you.
+   Touch uses gestures. Hold and drag Grip, then lift to record a sample.
+   Camera Motion uses an empty hand. Stand side-on, keep the throwing
+   wrist in view and lower it to your hip between swings.
+4. Wait for each new swing number. Use the same hand and input for the
+   set. Complete all three or six samples. Try again resets this set.
+   Skip player leaves that player on standard settings. Choose Next player
+   for the next selected player, then Start game. Player 1 always goes
+   first. No practice swing takes a bag or adds a score.
+5. Review the profiles under Setup > Player calibration during the match.
+   Resume calibration restores partial sets in the same browser. Create
+   fresh links after a page reload. Saved players retain accepted sets.
+
+Quick uses the middle of three values. Advanced uses two normal swings
+plus gentle, firm, high and low references. Speed and energy
+estimate the virtual 4 oz bag in mph and joules. Arc is the release angle.
+Aim shows the offset in inches from the center shelf. The camera tracks
+horizontal aim only. The game treats your typical swing as standard power
+and arc and adjusts for consistent aim drift. Phone correction is capped
+at six inches on each axis. Faster, slower or off-center swings still
+affect flight. The baseline applies only for the same input and hand.
+
+PRACTICE WITHOUT PRESSING GRIP
+
+Allow Motion and follow Starting pose above. Keep a firm hold on your
+phone, use a wrist strap if available, and leave room to swing gently.
+
+Move your phone without pressing Grip. The active player's wireframe
+follows the swing. Watch peak energy and the distance from the nearest
+shelf on the court. Try Side view for the body motion or Board view for
+alignment. Rehearsals never spend a bag. The phone measures movement
+and orientation. The game uses those readings to estimate body posture.
+
+If the player stays still, check the Motion button, the selected player,
+the court tab and the connection. Return to the court after pairing.
+For a single screen choose Try Grip on this device. Its small court
+view shows the wireframe and meter above or beside the board.
+
+AIM AND THROW
+
+1. Roll left or right to move across the face. Tilt the top edge up or
+   down to choose a height. The gold sight can aim between the shelves.
+2. Hold Grip on your throwing side to lock the initial height. The button
+   dims after five seconds and remains active. Swing smoothly from
+   your starting position. Wrist roll and rotation can
+   steer the throw. Lift ONLY your thumb to release the virtual bag.
+   Keep hold of your phone. Cancel stops a gripped throw.
+3. Swing speed changes launch energy. Release timing affects arc. Tilt
+   and wrist rotation influence spin and flight. The gold mark records
+   release. Teal marks roughly the first half second of follow-through.
+   Later motion never changes the flight of the released bag.
+4. Without sensors, hold Grip and drag to aim. Pause briefly for a
+   standard throw or flick for a different launch speed and spin.
+   Lift to throw. A quick tap is ignored. Grip expires after 8 seconds.
+
+READ THE COURT
+
+Speed is the simulated speed of the 4 oz bag. The white notch marks
+100% energy at normal power. Realistic uses a 15 ft reference.
+The meter shows relative throwing energy. At 110% power it reads 121%.
+The practice peak can be higher than the energy at release. The mph and
+joule readings use the actual simulated release speed including any
+speed adjustment. Energy does not award points. Aim X is inches from the centerline, positive
+right. Y is inches above the bottom rail. The panel is 24 by 24 inches.
+Follow is the shift in projected aim after release, measured in inches.
+Tilt is phone roll. Pitch is forward tilt. Rotation is heading relative
+to the neutral position. Turn rate is angular speed in degrees per second.
+
+Use Details below the energy meter, or Throw Studio in the
+scorecard, to compare each throw's release and follow-through. The host
+saves measurements with the current game. Spectators receive a compact
+pose and the throw, without the detailed phone readings. Touch mode
+leaves sensor fields blank. Distance and board angle are in Setup when
+using a phone.
+
+RECORD AND REVIEW A REAL GAME
+
+1. Select Real board in player setup. On the host, open Track. Aim the
+   camera at the empty board and choose Record board. Start recording
+   before mapping to include the full test. No microphone is used.
+2. For two views, first turn on both cameras in Track. Select Include
+   player camera and choose Record both. Get permission from everyone
+   visible before recording or sharing. Viewers receive only game data.
+3. Return to the court and throw one bag at a time. Use the red timer
+   to stop. Keep the tab visible. A hidden tab or a camera disconnect
+   stops the recording. Each clip stops at 12 minutes or about 180 MB
+   across both views, whichever comes first. Short tests work best.
+4. Open Review clip. Jump to any landing and use slow playback with the
+   Tracking overlay. Add a flag and the correct zone if a result looks
+   wrong. Flags annotate the clip without changing the game score.
+5. Choose Save test ZIP before leaving the page. It contains footage,
+   tracking.json with maps and bag positions, scores.csv and your flags.
+   Use Save video for just the selected view. Clips stay in this tab
+   until discarded or the page closes. Save the test ZIP and attach it
+   in chat if you want analysis. Nothing is uploaded automatically.
+   Discard the saved clip in the game to record another one.
+
+INVITE THE CROWD
+
+1. Choose 10 Frame, 35 High or Astro. Select the number of players, names,
+   characters and throw controls. Start the match.
+2. Choose Go live in the upper right, then Create spectator link.
+3. Invite viewers by QR or link.
+   Return to the court. Keep the playing tab in front to run camera tracking.
+4. Choose Live and End live sharing to close the room. A new game gets a
+   new link. Reloading the host closes sharing. Resume your saved match
+   and create another link if needed.
+
+Anyone with access to the link can see names, characters, bag action
+and scores. Cameras are processed on the host. Viewers can change their
+own angle, follow a throw or read the scoreboard. They cannot throw or
+edit the match. The Live server uses private temporary files. A room expires
+after an hour without a host update.
+
+PLAY AND WATCH
+
+Follow and Trail are independent switches at the bottom left of the court.
+These controls are also in Setup. The wide court with a gold trail is the
+default. Follow tracks the bag, holds the landing and comes back after
+bags 1 through 3. The fourth landing leads straight to the floor score,
+then the next thrower. Short Astro turns and bonus throws follow their
+own turn lengths. Reduced-motion devices keep a steady camera.
+
+The dotted line is the pre-throw guide. The continuous fading ribbon is the
+path traveled. Choose Direct to test throws. Timed uses the release meter.
+For camera Motion, start the thrower camera and return to the court.
+Practice swings show an energy estimate and lateral alignment. Calibrate
+with an empty hand, then arm each throw that should count.
+
+REAL BOARD  /  ONE CAMERA
+
+Select Real board during player setup. Start with the default Board only
+setting and leave Auto score on. Aim a fixed camera at all five platforms.
+Make sure the two upper brackets are distinct. Include the floor just below
+the board so visible misses have a place to settle. A closer, steady view
+of the targets works better than trying to fit both player and board into
+one wide shot.
+
+1. With the board empty, choose Start camera. Face the full board toward
+   the lens. Include all four corners and the white line pattern. A view
+   where the board fills at least half the image height works well.
+2. Hold still. When all five shelves are detected in successive frames, the
+   game captures the empty view and starts scoring. No setup taps needed.
+   The two gold circles mark bonuses. Teal circles mark the main shelves.
+3. Choose Back to court. Tap Board live to return to the map at any time.
+4. Throw one bag at a time. Wait for its result before the next throw.
+   The system accepts a moving bag after it has been still for roughly
+   half a second. Clear shelf arrivals first seen at rest get a longer check.
+   The 3D flight is simulated. Camera observations determine the points.
+
+The last bag leads to the scoreboard automatically. To correct a result, tap
+Review during the fly-in. Select Track, then Review recorded bags, or use Undo
+and remove the bag. Confirm a held turn to continue. Clear the physical board
+and wait until the court is ready before throwing for the next player.
+
+ADJUST OR REPLACE THE MAP
+
+Use Edit board map to pause scoring. Drag any circle to the center of a
+resting bag. To place it precisely, select its button and tap the new
+position or nudge it with the arrows. Set the width and height for that zone
+independently. All zones adjusts every circle. Reset zone restores a detected
+position. Save zones applies the changes. Cancel discards the draft.
+Check Remember edits to store adjustment numbers in this browser for the
+last saved view. The camera must first find the same board pattern in the
+same position. Uncheck it and save to forget that view. The map setting saves no images.
+Use Color in the editor for bags other than red. Tap their colored fabric
+and remove the sample bag before saving.
+
+If you move the mount, clear the board and choose Rescan. A camera shift
+can pause scoring until the view matches. Restore the original position to
+continue mid-turn. A clear board can be reacquired between turns.
+For boards without the white pattern, choose Map manually while searching.
+Tap each resting center in the order shown. Drag to refine, remove all bags,
+then choose Capture empty board. The manual map lasts for this camera session.
+Keep the mount fixed. Automatic movement checks need the white line pattern.
+
+REAL BOARD  /  OPTIONAL PLAYER CAMERA
+
+Use two distinct cameras connected to the host. Under Track, choose
+2 · Board + player. Let the board camera find all five shelves first.
+Open Player, select the other camera and start it. Stand slightly side-on
+with shoulders, hips and throwing wrist visible. Choose the throwing hand.
+Lower that hand by your hip, then swing forward. You can keep playing
+without arming each throw. The player view supplies release timing.
+The board keeps scoring if the player camera loses sight of the swing.
+
+IF A BAG IS HIDDEN OR THE RESULT LOOKS WRONG
+
+Review the camera overlay and correct the result before the turn advances.
+A throw that misses the camera entirely, overlapping bags, a landing right
+on a zone edge or poor lighting can need a manual entry. A swing alone
+never awards a point or a miss. Use Miss for an unseen miss. Use the zone
+buttons for a landing the camera could not identify. Pause auto to enter
+scores manually. Opening a camera starts a fresh scan. If the board is not
+recognized, reduce glare, improve lighting or use Map manually.
