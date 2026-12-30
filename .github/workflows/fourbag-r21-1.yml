@@ -1,0 +1,56 @@
+name: Package Fourbag R21.1
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/fourbag-r21-1.yml'
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.repository == 'davemt74-lang/fbag27' && startsWith(github.event.head_commit.message, 'Publish Fourbag R21.1 installer')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Check out the release commit
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Rebuild the tested R21.1 archive from the nine public files
+        shell: python
+        run: |
+          from pathlib import Path
+          from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+          from hashlib import sha256
+          target = Path("Fourbag-R21.1-Full-Install.zip")
+          files = ['install.php', 'index.html', 'phone.html', 'accounts.php', 'mysql.php', 'phone.php', 'live.php', 'bag-art.php', 'Start-Here.txt']
+          with ZipFile(target, "w") as package:
+              for name in files:
+                  info = ZipInfo(name, (2026, 12, 30, 18, 0, 0))
+                  info.external_attr = 0o100644 << 16
+                  package.writestr(info, Path(name).read_bytes(),
+                                   compress_type=ZIP_DEFLATED, compresslevel=6)
+          with ZipFile(target) as package:
+              assert package.testzip() is None
+              assert len(package.namelist()) == 9
+          digest = sha256(target.read_bytes()).hexdigest()
+          print("SHA-256", digest)
+          if digest != "d1045d462f59a0d1473e4e8559d6e53aa281e437906900536a5ca3392650c810":
+              raise SystemExit("Build differs from the verified R21.1 package")
+      - name: Publish and verify the installer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          file=Fourbag-R21.1-Full-Install.zip
+          cat > "$RUNNER_TEMP/notes.md" <<'NOTES'
+          Try a smooth forward release at 70–80% energy from 15 ft. R21.1 gives medium swings more carry and keeps the full-power speed. Select **Align** before throwing to step, rotate or face center. Each player keeps a separate stance. The phone sight now uses the current throw distance, hand position and player direction. If needed, reverse horizontal motion on that phone.
+
+          Download **Fourbag-R21.1-Full-Install.zip** for the nine deployable files at the archive root. Back up the existing site, database and private folder. Replace all nine public files, refresh the court and scan new QR codes. R21 installations need no database change. Read Start-Here.txt before installation.
+
+          SHA-256 `d1045d462f59a0d1473e4e8559d6e53aa281e437906900536a5ca3392650c810`
+          NOTES
+          gh release create R21.1 "$file" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title 'Fourbag R21.1 — Full install' --notes-file "$RUNNER_TEMP/notes.md"
+          gh release download R21.1 --repo "$GITHUB_REPOSITORY" -p "$file" --dir "$RUNNER_TEMP/verify"
+          cmp "$file" "$RUNNER_TEMP/verify/$file"

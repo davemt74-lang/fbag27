@@ -1,4 +1,4 @@
-FOURBAG R21  /  DIRECT PLAY, THROW CALIBRATION AND BAG STUDIO
+FOURBAG R21.1  /  PLAYER ALIGNMENT, PHONE AIM AND THROW DISTANCE
 
 UPDATING A COURT THAT IS ALREADY INSTALLED
 
@@ -7,10 +7,10 @@ UPDATING A COURT THAT IS ALREADY INSTALLED
    document root. The ZIP has no enclosing folder. Remove the public
    copy of the ZIP after extraction.
 2. Leave .fourbag-private and the fourbag16_ tables in place.
-   Keep the current storage settings. R16 through R20.2 installations
+   Keep the current storage settings. R16 through R21 installations
    need no database changes or second install.
 3. Close old controller tabs. Hard-refresh the desktop court, confirm
-   R21 in its tab title and create new player links. If your host
+   R21.1 in its tab title and create new player links. If your host
    caches HTML, clear the cached index.html and phone.html as well.
    Scan the new QR for each player. Keep these links private.
 
@@ -86,6 +86,32 @@ IF AN INSTALL STEP STOPS
   specify an existing private temp folder for phone and spectator rooms.
 - After install, back up the database and private folder together.
   Never put the private folder or its credentials inside the website.
+
+R21.1  /  ALIGN YOUR PLAYER AND CHECK YOUR AIM
+
+Before a throw, choose Align on the court or on the active phone.
+Step left or right along the line in 3-inch increments, up to 18 inches
+either way. Rotate in half-degree steps or drag the slider to fine-tune
+your direction by up to 10.5 degrees each way. Left and right are from
+the player's view facing the board. The dot shows your neutral aim.
+
+Face center keeps the sidestep and turns you toward the center shelf.
+Reset stance puts you back in the middle facing straight ahead.
+Choose Apply alignment. The phone waits for the court to confirm the
+change. Each player keeps their own stance during the match. Moving
+leaves thrown bags in place. Align is for simulated throws and is
+unavailable during calibration or physical board tracking.
+
+With the phone in your usual starting pose, center your aim and check
+that a small right turn moves the sight right. If you need the opposite
+direction for your grip, open Align on that phone, select Reverse
+horizontal motion and apply. This preference stays in that browser
+when local storage is available. Touch aiming stays the same.
+
+At 15 ft and 60 degrees, try a smooth forward release at 70 to 80%
+energy. The extra carry tapers away by full power. Your saved swing
+measurements and the effort shown on the meter stay the same.
+Timing, arm angle, drift and spin still affect the result.
 
 R21  /  CHECK A PAIRED COURT
 
@@ -223,8 +249,8 @@ setting changes how far a motion-controlled throw carries at a given
 effort. A percentage changes launch speed. The change in distance
 depends on release angle, rotation, drag and the height of your hand.
 
-Realistic starts at +3% and Assisted at +2% over the previous speed.
-Zero restores the prior speed. Reset restores the new mode default.
+Realistic starts at +3% and Assisted at +2% over the R21.1 curve.
+Zero removes this extra boost. Reset restores the mode default.
 If your normal swing still lands short at 15 ft, try increasing the
 setting one percentage point at a time. Start in Throw Lab or warm-up.
 Keep your normal swing and lift your thumb while moving forward.

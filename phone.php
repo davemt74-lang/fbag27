@@ -68,6 +68,7 @@ function requestData(): object {
         'create' => ['op','players'], 'host' => ['op','room','secret','state'],
         'end' => ['op','room','secret'], 'status' => ['op','room','key'],
         'joinGuest' => ['op','room','key'],
+        'align211' => ['op','room','key','nonce','line211'],
         'offer21'=>['op','room','key','id','sdp'],
         'answer21'=>['op','room','secret','player','id','sdp'],
         'commitCalibration' => ['op','room','secret','player','tag','set'],
@@ -199,9 +200,16 @@ function integer($v, int $lo, int $hi): bool {
     return is_int($v) && $v >= $lo && $v <= $hi;
 }
 
+function validLine211($p):bool{
+    return is_object($p)&&hasFields($p,['x','turn'])&&integer($p->x,-18,18)&&validRanges($p,['turn'=>[-10.5,10.5]]);
+}
 function validTurn($s, int $count): bool {
     if (!is_object($s)) return false;
     $fields = ['player','nonce','ready','ordinal','score','bag','target'];
+    if(property_exists($s,'line211')){
+        if(!validLine211($s->line211))return false;
+        $fields[]='line211';
+    }
     if(property_exists($s,'gate202')){
         if(!in_array($s->gate202,['ready','hidden','players','pair','setup','calibration','menu','paired','paused','flight','switch','done','input','return'],true)
             || !property_exists($s,'feet') || !property_exists($s,'angle')
@@ -486,6 +494,7 @@ function connectPlayer(string $file, object $game, int $i): array {
     $controller = bin2hex(random_bytes(16));
     // Rotating credentials also retires the last browser's negotiated path.
     if(isset($game->links21))$game->links21[$i]=null;
+    if(($game->move211->player??-1)===$i)unset($game->move211);
     $game->bindings[$i]->controller = hash('sha256', $controller);
     $game->seen[$i] = microtime(true);
     if (($game->state->player ?? null) === $i) unset($game->swing, $game->swingSeq);
@@ -563,10 +572,13 @@ function relay(): void {
             $game->pending = null;
             unset($game->swing, $game->swingSeq);
         }
+        if(isset($game->move211)&&(!$s->ready||$s->nonce!==$game->move211->nonce||
+            $s->player!==$game->move211->player||$now-$game->move211->time>5))unset($game->move211);
         $game->state = $s;
         $game->updated = $now;
         $online = array_map(fn($v) => $now - $v <= PHONE_ONLINE, $game->seen);
         $response = ['online'=>$online, 'pending'=>$game->pending];
+        if(isset($game->move211))$response['move211']=$game->move211;
         if(isset($s->gate202)){
             $response['version202']=true;
             if(isset($game->bindings))$response['cloth21']=array_map(fn($b)=>$b->cloth21??null,$game->bindings);
@@ -699,6 +711,18 @@ function relay(): void {
         writeState($file,(array)$game);
         sendJson(['ok'=>true]);
     }
+    if($p->op==='align211'){
+        if(!validLine211($p->line211))reject(400,'Invalid player alignment.');
+        if(!$old||!isset($old->line211)||isset($old->cal)||!$old->ready||$old->player!==$i||
+           $now-$game->updated>6||$game->pending!==null||$old->nonce!==$p->nonce)
+           reject(409,'Wait for your turn.');
+        $game->move211=(object)['line211'=>$p->line211,'nonce'=>$p->nonce,'player'=>$i,'time'=>$now];
+        unset($game->swing);
+        $game->seen[$i]=$now;
+        writeState($file,(array)$game);
+        sendJson(['ok'=>true]);
+    }
+    if(isset($game->move211)&&$now-$game->move211->time<=5)reject(409,'Wait for alignment to finish.');
     if ($p->op === 'swing') {
         if (!validSwing($p)) reject(400, 'Invalid swing.');
     } elseif (!validShot($p->shot) || ($p->op === 'sample' && !isset($p->shot->aimData)))

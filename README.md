@@ -1,14 +1,21 @@
-# Fourbag R21
+# Fourbag R21.1
 
 Fourbag is a browser-based 3D beanbag game for one to four players. Play 10 Frame, 35 High or Astro. Use the court controls, scan a player QR code to throw with your phone, or track a real board with a camera.
 
 ## Installation
 
-Use the **Fourbag-R21-Full-Install.zip** release asset. It contains all nine deployable files at the archive root. See [Start-Here.txt](Start-Here.txt) for hosting requirements, installation, troubleshooting and upgrades.
+Download [Fourbag-R21.1-Full-Install.zip](https://github.com/davemt74-lang/fbag27/releases/download/R21.1/Fourbag-R21.1-Full-Install.zip). It contains all nine deployable files at the archive root. See [Start-Here.txt](Start-Here.txt) for hosting requirements, installation, troubleshooting and upgrades.
 
 - **New installation** — Use an HTTPS host with PHP 8.1 or later, PDO MySQL and file sessions. Create the database and its user. Extract the ZIP into the document root, remove the uploaded ZIP and open `install.php` to test the connection and create the first administrator. Keep the site private until setup finishes.
-- **Upgrade from R20.2** — Back up the public files, private folder and MySQL database. Replace the nine public files, keep the existing storage and refresh the court. Issue new controller QR codes. There is no schema change.
+- **Upgrade from R20.2 or R21** — Back up the public files, private folder and MySQL database. Replace the nine public files, keep the existing storage and refresh the court. Issue new controller QR codes. There is no schema change.
 - **Backups** — Keep `.fourbag-private` outside the document root and out of version control. It includes bag designs, credit records and any key configured in Admin. Back it up with the database.
+
+## Player alignment and motion
+
+- Try a smooth forward throw at **70–80% energy** from 15 ft. The phone gives medium swings more carry and preserves full-power speed. Timing and angle still matter.
+- Choose **Align** on the active phone or court between throws. Step left or right by 3 inches at a time, up to 18 inches in either direction. Turn in 0.5° steps or drag the slider for finer control within ±10.5°.
+- **Face center** keeps your position and points you back toward the middle shelf. **Reset stance** returns you to the middle of the line. Each seat remembers its own stance for the match.
+- Recenter with the phone in your normal starting pose. If right turns still move your sight left, select **Align → Reverse horizontal motion → Apply alignment** on that phone. Touch aim is unchanged.
 
 ## First game
 
@@ -26,6 +33,6 @@ To enable image generation, use **Admin → AI bag designs → Settings** or the
 
 ## Release verification
 
-`Fourbag-R21-Full-Install.zip` contains 11,175,703 bytes. Its SHA-256 checksum is `33f32739bd63551526287afa8653cea4c48587cdfb0bcfc81e478a86ac5054ab`.
+`Fourbag-R21.1-Full-Install.zip` contains 11,196,714 bytes. Its SHA-256 checksum is `d1045d462f59a0d1473e4e8559d6e53aa281e437906900536a5ca3392650c810`.
 
 Browser tests used simulated phone sensors and a local image provider fixture. Verify motion behavior on your own phone and image generation with your configured OpenAI account.
