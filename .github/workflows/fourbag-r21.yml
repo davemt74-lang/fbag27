@@ -1,0 +1,63 @@
+name: Package Fourbag R21
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/fourbag-r21.yml'
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.repository == 'davemt74-lang/fbag27' && startsWith(github.event.head_commit.message, 'Publish Fourbag R21 installer')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Check out the release commit
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Rebuild the tested R21 archive from the nine public files
+        shell: python
+        run: |
+          from pathlib import Path
+          from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+          from hashlib import sha256
+          target = Path("Fourbag-R21-Full-Install.zip")
+          # Preserve timestamp, order and permissions from the original build.
+          files = [
+              ("install.php", 31, 26), ("index.html", 31, 26),
+              ("phone.html", 31, 26), ("accounts.php", 31, 24),
+              ("mysql.php", 31, 24), ("phone.php", 31, 26),
+              ("live.php", 31, 24), ("bag-art.php", 31, 24),
+              ("Start-Here.txt", 32, 24),
+          ]
+          with ZipFile(target, "x") as package:
+              for name, minute, second in files:
+                  info = ZipInfo(name, (2026, 12, 30, 17, minute, second))
+                  info.external_attr = 0o100644 << 16
+                  package.writestr(info, Path(name).read_bytes(),
+                                   compress_type=ZIP_DEFLATED, compresslevel=6)
+          with ZipFile(target) as package:
+              assert package.testzip() is None
+              assert len(package.namelist()) == 9
+          digest = sha256(target.read_bytes()).hexdigest()
+          print("SHA-256", digest)
+          if digest != "33f32739bd63551526287afa8653cea4c48587cdfb0bcfc81e478a86ac5054ab":
+              raise SystemExit("Build differs from the verified R21 package")
+      - name: Publish and verify the installer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          file=Fourbag-R21-Full-Install.zip
+          cat > "$RUNNER_TEMP/notes.md" <<'NOTES'
+          Fourbag R21 adds direct phone controls, continued play during short server outages on connected courts, a personalized power curve and Bag studio.
+
+          Download **Fourbag-R21-Full-Install.zip** for the nine deployable files at the archive root. Read Start-Here.txt before installing. Back up the existing database and private folder before upgrading. R20.2 installations need no schema change.
+
+          SHA-256 `33f32739bd63551526287afa8653cea4c48587cdfb0bcfc81e478a86ac5054ab`
+          NOTES
+          gh release create R21 "$file" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title 'Fourbag R21 — Full install' --notes-file "$RUNNER_TEMP/notes.md"
+          gh release download R21 --repo "$GITHUB_REPOSITORY" -p "$file" --dir "$RUNNER_TEMP/verify"
+          cmp "$file" "$RUNNER_TEMP/verify/$file"
