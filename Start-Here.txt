@@ -1,4 +1,4 @@
-FOURBAG R21.1  /  PLAYER ALIGNMENT, PHONE AIM AND THROW DISTANCE
+FOURBAG R21.3  /  EASIER PHONE THROWS
 
 UPDATING A COURT THAT IS ALREADY INSTALLED
 
@@ -7,12 +7,14 @@ UPDATING A COURT THAT IS ALREADY INSTALLED
    document root. The ZIP has no enclosing folder. Remove the public
    copy of the ZIP after extraction.
 2. Leave .fourbag-private and the fourbag16_ tables in place.
-   Keep the current storage settings. R16 through R21 installations
+   Keep the current storage settings. R16 through R21.2 installations
    need no database changes or second install.
 3. Close old controller tabs. Hard-refresh the desktop court, confirm
-   R21.1 in its tab title and create new player links. If your host
+   R21.3 in its tab title and create new player links. If your host
    caches HTML, clear the cached index.html and phone.html as well.
    Scan the new QR for each player. Keep these links private.
+   If the old court is still open, load index.html?v=21.3 in the same
+   folder. Check the tab title before playing. No reinstall is needed.
 
 FIRST INSTALL
 
@@ -87,9 +89,35 @@ IF AN INSTALL STEP STOPS
 - After install, back up the database and private folder together.
   Never put the private folder or its credentials inside the website.
 
-R21.1  /  ALIGN YOUR PLAYER AND CHECK YOUR AIM
+R21.3  /  EASY THROWS
 
-Before a throw, choose Align on the court or on the active phone.
+You start with the same throw feel as R21.2. To try a lighter swing,
+open your profile on the court, select Setup and turn on Easy throws.
+This applies to the current player in both Realistic and Assisted.
+Start in Throw Lab at 15 ft with a relaxed underhand swing. Hold your
+phone securely and lift only your thumb from Grip as you swing forward.
+Your hand can follow through. You do not need a long backswing.
+
+Realistic gives a shorter swing more carry. Both styles compensate for
+part of the distance lost when your hand is low or behind you at release.
+A very early release or a pause can still fall short. A hard throw can
+go over the board. Aim, rotation and spin still matter. The energy meter
+continues to show your measured effort, and calibration is unchanged.
+
+Turn Easy throws off to restore the previous feel. Each player keeps
+their choice for the rest of the match. A new match starts with it off.
+Motion release speed is a separate adjustment. Touch throws are unchanged.
+
+AIM ON THE COURT, ADJUST ON THE PHONE
+
+Court and Overhead show a live dashed line from the player and a ring
+on the board. The ring marks the direction of your aim. Power and timing
+determine where the bag lands. There are no alignment buttons on the mat
+or the desktop toolbar.
+
+Use Step and Rotate above Grip on the active phone. Wait for the court
+to confirm each change. Release Grip and wait for the bag to land before
+moving. For fine adjustments, tap Align between Step and Rotate.
 Step left or right along the line in 3-inch increments, up to 18 inches
 either way. Rotate in half-degree steps or drag the slider to fine-tune
 your direction by up to 10.5 degrees each way. Left and right are from
@@ -107,11 +135,6 @@ that a small right turn moves the sight right. If you need the opposite
 direction for your grip, open Align on that phone, select Reverse
 horizontal motion and apply. This preference stays in that browser
 when local storage is available. Touch aiming stays the same.
-
-At 15 ft and 60 degrees, try a smooth forward release at 70 to 80%
-energy. The extra carry tapers away by full power. Your saved swing
-measurements and the effort shown on the meter stay the same.
-Timing, arm angle, drift and spin still affect the result.
 
 R21  /  CHECK A PAIRED COURT
 
@@ -249,7 +272,7 @@ setting changes how far a motion-controlled throw carries at a given
 effort. A percentage changes launch speed. The change in distance
 depends on release angle, rotation, drag and the height of your hand.
 
-Realistic starts at +3% and Assisted at +2% over the R21.1 curve.
+Realistic starts at +3% and Assisted at +2% over the selected response.
 Zero removes this extra boost. Reset restores the mode default.
 If your normal swing still lands short at 15 ft, try increasing the
 setting one percentage point at a time. Start in Throw Lab or warm-up.
@@ -553,8 +576,8 @@ WHAT THE MEASUREMENTS MEAN
 The phone estimates your hand movement from short windows of motion.
 Speed, timing and body position are estimates. Pitch, wrist roll, and
 forward movement establish the release phase. A longer pause by itself
-does not raise the arc. Realistic gives the same power the same launch
-speed at every distance. Assisted helps with range. Profiles normalize
+does not raise the arc. Realistic uses a fixed 15 ft reference for
+all distances. Assisted helps with range. Profiles normalize
 the usual effort and arc for that hand and input. Camera-only Motion
 and physical-board scoring continue to use their own controls.
 

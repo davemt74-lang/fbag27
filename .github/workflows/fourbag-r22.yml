@@ -1,0 +1,39 @@
+name: Verify Fourbag R21.3 on the R22 branch
+on:
+  push:
+    branches: [development/r22]
+    paths: ['.github/court.patch']
+permissions:
+  contents: write
+jobs:
+  verify:
+    if: github.repository == 'davemt74-lang/fbag27' && startsWith(github.event.head_commit.message, 'Stage Fourbag R21.3 ')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Verify the court and eight companion files
+        run: |
+          set -euo pipefail
+          git apply --include=index.html .github/court.patch
+          sha256sum --check <<'CHECK'
+          4b9730b865adc51ea344e3f43048b3943fffe4a7117c5a405eb4ead53c29e5cb  install.php
+          660829577e90314dc995666cef82a2f93aa7bf0c42a74ff9b4b8afb46c6509ec  index.html
+          15089bba5cdb4b519480e0fb0b89302347fd03ab229a4f66875c9382a68799c1  phone.html
+          699525f59ed36c4a3f1c45d4f8bd7ad4c1b0fb963adecc1bdd3ff41045d965b2  accounts.php
+          67a41528fcbaea3820fd79ea73692e8fbe4ab03ca38bcf6fc1ee30cb597ec6e9  mysql.php
+          ceb2c2ac8e02f63964152aa4f10170a94390bbf76c56bb80438f6a260af24621  phone.php
+          e91994ce2b86dd69d1a1d1a4150b2c10ee6225fca1384324a165f8eee4aea872  live.php
+          701c4915ded6d05d0285aa8e9b9645f0078e82b23803376c2297960eb4c5fbf0  bag-art.php
+          0008419f7dfca7fa6ac7da0bd05684121e2f919e359179742dcaddd2e4bffd9e  Start-Here.txt
+          CHECK
+          for file in *.php; do php -l "$file"; done
+      - name: Record the verified R21.3 court on the development branch
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html
+          git rm .github/court.patch
+          git commit -m 'Verify Fourbag R21.3 against all nine installer files'
+          git push origin HEAD:refs/heads/development/r22
