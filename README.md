@@ -1,20 +1,34 @@
-# Fourbag R22
+# Fourbag R22.1
 
 Fourbag is a 3D beanbag game for one to four players. Play 10 Frame, 35 High or Astro, practice with a phone in Throw Lab, or share a live spectator view of a physical board.
 
-**[Full installer](https://github.com/davemt74-lang/fbag27/releases/download/R22/Fourbag-R22-Full-Install.zip)** · [Release and test results](tests/R22.md) · [Installation and play guide](Start-Here.txt)
+**[Full installer](https://github.com/davemt74-lang/fbag27/releases/download/R22.1/Fourbag-R22.1-Full-Install.zip)** · [Release and test results](tests/R22.1.md) · [Six-area scorecard](tests/R22.md) · [Installation and play guide](Start-Here.txt)
 
-R22 is a prerelease on `development/r22`. It keeps the R21.3 throw model, scoring and Easy throws option. It adds private phone feedback, more detailed throw review, reconnect support and a landing-based presentation for camera games.
+R22.1 is a prerelease on `development/r22`. It keeps the R21.3 throw model, scoring and Easy throws option. It adds private phone feedback, more detailed throw review, reconnect support and a landing-based presentation for camera games.
+
+### Starting pose and live arm
+
+Enable Motion and choose **Arm down**. The wireframe mirrors your throwing hand and shows which way to point the phone. Hold still for about a second after the countdown. Check the measured tilt and steady time. **Comfortable** is an alternate screen-up start.
+
+For a personalized forward hold, reopen the arm icon after Arm down and choose **Ready**. Hold your elbow at about 90° with your forearm forward. This optional step maps the phone’s rotation to the avatar’s elbow bend. It leaves the neutral angle and power calibration intact. The phone can measure its own tilt and stability. Elbow position is estimated.
+
+In Throw Lab, choose Side. Raise your forearm, lower it and swing back without Grip. The live wrist continues past the old 43° limit. A separate preview coordinate drives the avatar while the existing throw samples drive release and scoring.
+
+### Phone fixes in R22.1
+
+The phone stays at 1× during normal touch play, including repeated taps, pinch gestures and account entry. The controller still adjusts to portrait and landscape. Open menus scroll with one finger.
+
+After a saved step or turn, the previous release marker clears and the live guide starts at the confirmed stance. The court and phone use the same Touch calibration for the idle ring. A swing still shows a separate curve from the throwing hand. These are display changes. The original launch, flight and scoring calculations stay in place.
 
 ## Installation
 
-- **Upgrade** — Finish the current game. Back up the document root, private folder and database. Extract all nine files together into the document root. Leave the private directory and database in place. R21.3 requires no schema change. Remove the uploaded ZIP, clear cached HTML and open `index.html?v=22`. Check for R22 on both devices and scan fresh player QR codes.
+- **Upgrade** — Finish the current game. Back up the document root, private folder and database. Extract all nine files together into the document root. Leave the private directory and database in place. Upgrades from R21.3 or R22 require no schema change. Remove the uploaded ZIP, clear cached HTML and open `index.html?v=22.1`. Check for R22.1 on both devices and scan fresh player QR codes.
 - **Fresh install** — Use an HTTPS host with PHP 8.1 or later, PDO MySQL and file sessions. Create an empty database and a dedicated user. Upload the nine files and visit `install.php` to check the connection and create the first administrator. Keep the site private until setup finishes.
 - **Rollback** — Restore the backed-up public files together between games. Keep existing player data and issue new links. Keep `.fourbag-private` outside the document root and out of version control.
 
 ## First phone game
 
-1. Start Throw Lab at 15 ft. Pair the active phone with its QR code. Allow motion and recenter in your normal starting pose. **Easy throws** starts off for each new match.
+1. Start Throw Lab at 15 ft. Pair the active phone with its QR code. Allow motion and capture your starting pose. **Easy throws** starts off for each new match.
 2. Use **Step**, **Rotate** or **Align** on the phone. Face center keeps the sidestep. Reset stance clears both offsets. The court shows live aim. If lateral motion is reversed, check **Align → Reverse horizontal motion** on that phone.
 3. Hold the phone securely. Keep your thumb on Grip for the backswing, then lift only your thumb during the forward swing.
 4. Open the player icon on the phone to set **Coaching** and **Shot stats** independently. Both start on. A temporary card reports your own settled shot. Reopening the menu gives access to your player account.
@@ -40,4 +54,6 @@ With a full checkout of the development branch and Node.js 22, run the following
 baseline=$(mktemp -d)
 git show 6fade36a6468e370c0e95e1c7e9912b3ce1291d6:index.html > "$baseline/index.html"
 bash tests/check.sh "$baseline"
+git show R22:index.html > "$baseline/index.html"
+node tests/alignment221.js index.html phone.html "$baseline/index.html"
 ```

@@ -1,4 +1,4 @@
-FOURBAG R22  /  THROW REVIEW AND CAMERA PLAY
+FOURBAG R22.1  /  LIVE ARM, PHONE ALIGNMENT AND SCALE
 
 UPDATING A COURT THAT IS ALREADY INSTALLED
 
@@ -7,14 +7,44 @@ UPDATING A COURT THAT IS ALREADY INSTALLED
    document root. The ZIP has no enclosing folder. Remove the public
    copy of the ZIP after extraction.
 2. Leave .fourbag-private and the fourbag16_ tables in place.
-   Keep the current storage settings. R16 through R21.3 installations
+   Keep the current storage settings. R16 through R22 installations
    need no database changes or second install.
 3. Close old controller tabs. Hard-refresh the desktop court, confirm
-   R22 in its tab title and create new player links. If your host
+   R22.1 in its tab title and create new player links. If your host
    caches HTML, clear the cached index.html and phone.html as well.
    Scan the new QR for each player. Keep these links private.
-   If the old court is still open, load index.html?v=22 in the same
+   If the old court is still open, load index.html?v=22.1 in the same
    folder. Check the tab title before playing. No reinstall is needed.
+
+R22.1  /  PHONE ALIGNMENT AND SCALE
+
+Close the previous controller tab. The new QR link includes v=22.1.
+Check for R22.1 below the Fourbag logo. The controller locks page zoom
+at 1x. You can still turn the phone and scroll within an open sheet.
+
+Use Step or Rotate, or open Align and choose Apply alignment. Wait for
+the court to confirm. The round marker on the throw line is your saved
+stance. The dashed line connects it to your current sight on the board.
+When the target is outside the view, an orange pointer shows the side.
+During a swing, the curved guide starts at the throwing hand.
+
+Face center turns the player toward the middle while keeping the step.
+The Align preview shows neutral aim. Your wrist and saved calibration
+can shift the live ring. Reset stance centers the player and clears the
+turn. Stance is per player for this match. To check the guide, step
+left, use Face center, apply and then reopen Align. Your starting point
+should stay on the left and the turn should be to the right.
+
+R22.1  /  CHECK THE LIVE ARM
+
+In Throw Lab, choose Side and enable Motion on your phone. Capture Arm
+down once. The animated guide mirrors your throwing hand. Without Grip,
+raise your forearm, lower it to your side and swing back gently. Watch
+the wrist continue behind you. The avatar uses the wider motion range
+only for live display. Throw power, release timing and scoring are unchanged.
+
+For a personalized bent-elbow pose tap the arm icon and choose Ready.
+The second measurement is optional. See Starting pose for both steps.
 
 R22  /  THROW FEEDBACK AND CAMERA PLAY
 
@@ -25,7 +55,8 @@ for the saved player or guest seat. A dash means the reading is unavailable.
 A Touch throw has no measured wrist roll.
 
 The card appears after the court confirms the bag has settled. It clears
-after 5.5 seconds or at the next Grip. Rehearsals and replays use no bags.
+after 5.5 seconds, on applying alignment or at the next Grip. Rehearsals
+and replays use no bags.
 A queued or accepted throw can still be in flight. If the connection drops,
 let the phone check its status before trying again. If the court asks for
 review, check the last confirmed score there. If storage fails, retry the
@@ -400,26 +431,35 @@ your thumb only. Never throw or let go of the device.
    These clips are kept in this tab, up to 128 per match, and clear on
    refresh. Camera footage is separate from the simulation replay.
 
-STARTING POSE  /  PHASE 1
+STARTING POSE  /  MOTION SETUP
 
-Tap Enable motion on your phone and allow access. The starting pose is a
-reference for the way you hold this phone today. It is separate from
-your saved player calibration. Set it again for a new Motion session.
+Your starting pose sets the neutral wrist angle and swing direction for
+this Motion session. It is separate from your saved power calibration.
 
-1. Face the board. Choose Arm down. Tap Start countdown. In the three
-   seconds before measurement, relax your throwing arm straight down
-   at your side. Face your palm and screen toward the board with the
-   top of your phone pointing down. Keep a secure hold throughout.
-2. Stay still for one second. Wait for confirmation. If the phone moves,
-   steady it and try again. Grip is locked during setup. The phone can
-   check stability. It cannot tell whether your elbow is straight.
-3. If that position is uncomfortable, select Comfortable. Sit or stand
-   and use a relaxed screen-up hold with the top edge toward the board.
-   Skip for now keeps the ordinary phone controls. Use the arm icon to
-   redo the pose and the crosshair for small aim adjustments.
-4. Swing gently without Grip. Look for Set, backswing, forward drive,
-   release and recovery in Throw Lab. Check the motion from Side.
-   The starting pose is your zero. It never starts a scored throw.
+1. Tap Enable motion and allow access. Pick ONE starting hold.
+   Arm down is recommended. Face the board, let your throwing arm hang
+   at your side, turn the screen toward the board and point the top
+   edge down. Comfortable is an alternative for a seated or bent-elbow
+   start. Face the screen up with the top edge toward the board.
+2. Watch the wireframe and enlarged phone. Tap Start countdown. You
+   have three seconds to get into position. Hold still for about one
+   second until the higher tone. Keep a secure hold. Grip is locked
+   during setup. Movement or lost readings delay capture.
+3. Check the confirmation for the selected hold, phone tilt if available
+   and steady time. The arm icon shows the active reference. If the top
+   edge was far from vertical in Arm down, retake it before adding Ready.
+   Skip for now leaves basic Motion available. Keep current pose cancels
+   a retake. The crosshair adjusts aim separately.
+4. Optional after Arm down with tilt available. Tap the arm icon, then
+   Ready. Keep your elbow near your side and bend it about 90 degrees.
+   Point the forearm forward, screen up and top edge toward the board.
+   Start the countdown. The angle in the result measures phone rotation
+   from Arm down. The avatar maps that rotation to the bent-elbow hold.
+   Arm down remains neutral. Retaking the starting pose clears Ready.
+5. Swing gently without Grip in Throw Lab, then repeat with Grip when
+   ready to throw. The phone estimates posture from device orientation.
+   It cannot measure your elbow or check which way you face. A camera
+   can add body movement. A new Motion session needs a new reference.
 
 WHAT CHANGED IN R20
 

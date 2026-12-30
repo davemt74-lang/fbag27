@@ -350,6 +350,11 @@ function validValues($s, array $ranges, bool $swing = false): bool {
         if (($s->aimData->mode??null)!=='motion'||!hasFields($s->stroke,array_keys($bands))||!validRanges($s->stroke,$bands)) return false;
         $fields[]='stroke';
     }
+    // Visual position belongs only to live phone previews, never a throw.
+    if (property_exists($s,'arc221')) {
+        if (!$swing || !isset($s->flow19) || !validRanges($s,['arc221'=>[-150,160]]))return false;
+        $fields[]='arc221';
+    }
     if (property_exists($s,'anchor20')) {
         if (!isset($s->flow19)||!integer($s->anchor20,1,2))return false;
         $fields[]='anchor20';
