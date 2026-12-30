@@ -200,7 +200,12 @@ function relay(): void {
     if ($age >= ROOM_LIFETIME) reject(410, 'Match has ended or expired.');
     if ($p->op === 'read') {
         $out = ['seq' => $data->seq, 'age' => $age];
-        if ($p->since !== $data->seq) $out['state'] = $data->state;
+        if ($p->since !== $data->seq) {
+            $out['state'] = $data->state;
+            if (($data->state->real ?? false) === true) {
+                $out['ageMs'] = max(0, (int) round((microtime(true) - $data->updated) * 1000));
+            }
+        }
         sendJson($out);
     }
     if (!is_string($p->secret ?? null) || !hash_equals($data->auth, hash('sha256', $p->secret))) {

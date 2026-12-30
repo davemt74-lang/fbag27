@@ -33,6 +33,24 @@ function reject(int $status, string $msg): void {
     sendJson(['error' => $msg], $status);
 }
 
+
+// Private host receipts live beside the relay state. Never embed the
+// collection in a player-facing state, even on an idle or completed turn.
+function validReceipt22($r,int $i): bool {
+    if ($r===null) return true;
+    if (!hasFields($r,['id','phase','player','bag','zone','score','feedback']) ||
+        !is_string($r->id) || !preg_match('/^[a-f0-9]{24}$/D',$r->id) || $r->player!==$i ||
+        !in_array($r->phase,['accepted','settled','canceled','unresolved'],true) ||
+        !integer($r->bag,1,4) || $r->zone!==null&&!integer($r->zone,-1,4) ||
+        $r->score!==null&&!integer($r->score,-MAX_SEQ,MAX_SEQ)) return false;
+    $f=$r->feedback;
+    if ($f===null) return true;
+    if ($r->phase!=='settled'||!hasFields($f,['energy','wrist','speed','loft','spin','drop','cue'])||
+        !is_bool($f->drop)||!is_string($f->cue)||strlen($f->cue)>960) return false;
+    foreach (['energy','wrist','speed','loft','spin'] as $k)
+        if ($f->$k!==null&&!validRanges($f,[$k=>[-99999,99999]])) return false;
+    return true;
+}
 function requestData(): object {
     $fetch = $_SERVER['HTTP_SEC_FETCH_SITE'] ?? '';
     $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
@@ -77,6 +95,7 @@ function requestData(): object {
         'swing' => ['op','room','key','nonce','seq','pose'],
         'throw' => ['op','room','key','nonce','shot'],
         'sample' => ['op','room','key','nonce','shot'],
+        'retire22' => ['op','room','key','nonce'],
         'follow' => ['op','room','key','nonce','follow']
     ];
     if (is_object($p) && ($p->op ?? null)==='commitCalibration' && property_exists($p, 'change20')) {
@@ -87,6 +106,9 @@ function requestData(): object {
     if(is_object($p)&&($p->op??'')==='status'&&isset($p->peer21)&&isToken($p->peer21))$ops['status'][]='peer21';
     if (is_object($p) && property_exists($p, 'hands')) $ops['create'][] = 'hands';
     if (is_object($p) && property_exists($p, 'invite')) $ops['create'][] = 'invite';
+    if (is_object($p) && ($p->op??null)==='host' && is_array($p->receipts22??null)) $ops['host'][]='receipts22';
+    if (is_object($p) && ($p->op??null)==='throw' && is_string($p->attempt22??null) &&
+        preg_match('/^[a-f0-9]{24}$/D',$p->attempt22)) $ops['throw'][]='attempt22';
     if (is_object($p) && ($p->joined ?? null) === true) $ops['host'][] = 'joined';
     if (!is_object($p) || !is_string($p->op ?? null) || !isset($ops[$p->op]) ||
         !hasFields($p, $ops[$p->op])) reject(400, 'Invalid controller request.');
@@ -305,6 +327,15 @@ function validAim($s, bool $after = false): bool {
 function validValues($s, array $ranges, bool $swing = false): bool {
     if (!is_object($s)) return false;
     $fields = array_merge(['target'], array_keys($ranges));
+    // R22. Optional sight coordinates in hundredths of an inch, screen
+    // orientation and elapsed intervals. No raw readings or device IDs.
+    if (property_exists($s,'observation22')) {
+        $bounds=[[-14000,14000],[-300,2700],[-14000,14000],[-300,2700],[0,1],[-360,360],[-360,360],[-1,174],[-1,600],[0,1]];
+        $v=$s->observation22;
+        if ($swing||!is_array($v)||count($v)!==count($bounds)) return false;
+        foreach($bounds as $i=>[$lo,$hi])if(!integer($v[$i],$lo,$hi))return false;
+        $fields[]='observation22';
+    }
     // Optional summary from a Motion controller. No device ID, clock or sensor trace.
     if (property_exists($s,'diag')) {
         $limits=['motion'=>500,'orientation'=>500,'gap'=>9999,'rtt'=>30000,'failed'=>9999];
@@ -550,7 +581,7 @@ function relay(): void {
                 // for retries of outstanding saves for one room lifetime.
                 $game->ended = true;
                 $game->updated = $now;
-                unset($game->links21,$game->keys, $game->state, $game->pending, $game->swing, $game->release);
+                unset($game->receipts22,$game->links21,$game->keys, $game->state, $game->pending, $game->swing, $game->release);
                 foreach ($game->bindings as $binding) if ($binding) unset($binding->controller);
                 writeState($file, (array)$game);
             } elseif (!@unlink($file)) reject(503,'Could not close pairing.');
@@ -570,15 +601,23 @@ function relay(): void {
             || ($s->curve21 ?? null) !== ($old->curve21 ?? null)
             || (isset($s->cal) && ($s->input ?? null) !== ($old->input ?? null))) {
             $game->pending = null;
+            unset($game->retire22);
             unset($game->swing, $game->swingSeq);
         }
         if(isset($game->move211)&&(!$s->ready||$s->nonce!==$game->move211->nonce||
             $s->player!==$game->move211->player||$now-$game->move211->time>5))unset($game->move211);
+        if (isset($p->receipts22)) {
+            if (count($p->receipts22)!==count($game->players)) reject(400,'Invalid seat count.');
+            foreach($p->receipts22 as $seat=>$receipt)
+                if(!validReceipt22($receipt,$seat)) reject(400,'Invalid throw receipt.');
+            $game->receipts22=$p->receipts22;
+        }
         $game->state = $s;
         $game->updated = $now;
         $online = array_map(fn($v) => $now - $v <= PHONE_ONLINE, $game->seen);
         $response = ['online'=>$online, 'pending'=>$game->pending];
         if(isset($game->move211))$response['move211']=$game->move211;
+        if(isset($game->retire22))$response['retire22']=$game->retire22;
         if(isset($s->gate202)){
             $response['version202']=true;
             if(isset($game->bindings))$response['cloth21']=array_map(fn($b)=>$b->cloth21??null,$game->bindings);
@@ -667,6 +706,7 @@ function relay(): void {
         }
         $status = ['player'=>$i,'name'=>$game->players[$i],'state'=>$old,
                    'submitted'=>$game->pending !== null && $game->pending->player === $i];
+        if (isset($game->receipts22[$i])) $status['receipt22']=$game->receipts22[$i];
         $status['direct21']=true;
         $link=$game->links21[$i]??null;
         if($link&&($p->peer21??null)===$link->id&&isset($link->answer)&&$now-$link->time<22)
@@ -711,6 +751,15 @@ function relay(): void {
         writeState($file,(array)$game);
         sendJson(['ok'=>true]);
     }
+    if(isset($game->retire22))reject(409,'Turn is closing.');
+    if($p->op==='retire22'){
+        if(!$old||!$old->ready||$old->player!==$i||$game->pending!==null||$now-$game->updated>6||
+           !is_string($p->nonce)||$old->nonce!==$p->nonce)reject(409,'Check the current throw.');
+        $game->retire22=$p->nonce;
+        unset($game->swing,$game->move211);
+        writeState($file,(array)$game);
+        sendJson(['ok'=>true]);
+    }
     if($p->op==='align211'){
         if(!validLine211($p->line211))reject(400,'Invalid player alignment.');
         if(!$old||!isset($old->line211)||isset($old->cal)||!$old->ready||$old->player!==$i||
@@ -749,6 +798,7 @@ function relay(): void {
     } else {
         unset($game->swing, $game->swingSeq);
         $game->pending = ['player'=>$i, 'nonce'=>$old->nonce, 'shot'=>$p->shot];
+        if (isset($p->attempt22)) $game->pending['attempt22']=$p->attempt22;
         if ($p->op === 'sample') $game->pending['cal'] = $old->cal;
         else $game->release = ['player'=>$i, 'nonce'=>$old->nonce, 'time'=>$now];
     }

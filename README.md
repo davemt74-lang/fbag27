@@ -1,38 +1,43 @@
-# Fourbag R21.1
+# Fourbag R22
 
-Fourbag is a browser-based 3D beanbag game for one to four players. Play 10 Frame, 35 High or Astro. Use the court controls, scan a player QR code to throw with your phone, or track a real board with a camera.
+Fourbag is a 3D beanbag game for one to four players. Play 10 Frame, 35 High or Astro, practice with a phone in Throw Lab, or share a live spectator view of a physical board.
+
+**[Full installer](https://github.com/davemt74-lang/fbag27/releases/download/R22/Fourbag-R22-Full-Install.zip)** · [Release and test results](tests/R22.md) · [Installation and play guide](Start-Here.txt)
+
+R22 is a prerelease on `development/r22`. It keeps the R21.3 throw model, scoring and Easy throws option. It adds private phone feedback, more detailed throw review, reconnect support and a landing-based presentation for camera games.
 
 ## Installation
 
-Download [Fourbag-R21.1-Full-Install.zip](https://github.com/davemt74-lang/fbag27/releases/download/R21.1/Fourbag-R21.1-Full-Install.zip). It contains all nine deployable files at the archive root. See [Start-Here.txt](Start-Here.txt) for hosting requirements, installation, troubleshooting and upgrades.
+- **Upgrade** — Finish the current game. Back up the document root, private folder and database. Extract all nine files together into the document root. Leave the private directory and database in place. R21.3 requires no schema change. Remove the uploaded ZIP, clear cached HTML and open `index.html?v=22`. Check for R22 on both devices and scan fresh player QR codes.
+- **Fresh install** — Use an HTTPS host with PHP 8.1 or later, PDO MySQL and file sessions. Create an empty database and a dedicated user. Upload the nine files and visit `install.php` to check the connection and create the first administrator. Keep the site private until setup finishes.
+- **Rollback** — Restore the backed-up public files together between games. Keep existing player data and issue new links. Keep `.fourbag-private` outside the document root and out of version control.
 
-- **New installation** — Use an HTTPS host with PHP 8.1 or later, PDO MySQL and file sessions. Create the database and its user. Extract the ZIP into the document root, remove the uploaded ZIP and open `install.php` to test the connection and create the first administrator. Keep the site private until setup finishes.
-- **Upgrade from R20.2 or R21** — Back up the public files, private folder and MySQL database. Replace the nine public files, keep the existing storage and refresh the court. Issue new controller QR codes. There is no schema change.
-- **Backups** — Keep `.fourbag-private` outside the document root and out of version control. It includes bag designs, credit records and any key configured in Admin. Back it up with the database.
+## First phone game
 
-## Player alignment and motion
+1. Start Throw Lab at 15 ft. Pair the active phone with its QR code. Allow motion and recenter in your normal starting pose. **Easy throws** starts off for each new match.
+2. Use **Step**, **Rotate** or **Align** on the phone. Face center keeps the sidestep. Reset stance clears both offsets. The court shows live aim. If lateral motion is reversed, check **Align → Reverse horizontal motion** on that phone.
+3. Hold the phone securely. Keep your thumb on Grip for the backswing, then lift only your thumb during the forward swing.
+4. Open the player icon on the phone to set **Coaching** and **Shot stats** independently. Both start on. A temporary card reports your own settled shot. Reopening the menu gives access to your player account.
+5. To investigate a miss, open the throw in **Compare**. Review aim at Grip and lift, contact, slide, support and score changes. Use **Setup → Motion diagnostics** to download the active seat’s recent summaries.
 
-- Try a smooth forward throw at **70–80% energy** from 15 ft. The phone gives medium swings more carry and preserves full-power speed. Timing and angle still matter.
-- Choose **Align** on the active phone or court between throws. Step left or right by 3 inches at a time, up to 18 inches in either direction. Turn in 0.5° steps or drag the slider for finer control within ±10.5°.
-- **Face center** keeps your position and points you back toward the middle shelf. **Reset stance** returns you to the middle of the line. Each seat remembers its own stance for the match.
-- Recenter with the phone in your normal starting pose. If right turns still move your sight left, select **Align → Reverse horizontal motion → Apply alignment** on that phone. Touch aim is unchanged.
+**Direct** can continue on an established local connection through a brief server interruption. **Relay** needs the server. If a shot is pending, let the court confirm it. An unresolved throw after a refresh needs a decision at the court. Check the last confirmed result before resuming.
 
-## First game
+## Physical board and online presentation
 
-1. Start a Phone match at 15 ft. Keep the phone and court on the same Wi-Fi and scan a new QR code for each player.
-2. Enable phone motion and set the initial pose. To personalize the power curve, record gentle, normal and firm throws.
-3. Keep hold of the phone throughout the swing. Lift only your thumb from Grip to release the virtual bag.
+Map a clear board, enable **Auto score** and share the spectator link. Throw one bag at a time. The host confirms the result before showing the swing. The court uses the visible approach and final position to estimate the release side, contact point and arc, then plays the throw forward to that result. A centered, front-facing player camera can improve the timing and stance estimate. A single view leaves depth uncertain. The replay cannot award a second score.
 
-**Direct** indicates an established WebRTC data connection. With both pages open and the local network intact, it can continue through a short server interruption. **Relay** requires the server. Wait for pending results to sync before closing the court.
+Use **Review** or **Undo** to correct a detection. Check the camera against real throws before relying on it in a competitive game.
 
 ## Bag studio
 
-Choose a saved player in **My players** and open **Bag studio**. Accounts share three design credits across their players. Administrators can grant additional credits. Equip saved designs at any time.
+Choose a saved player in **My players** and open **Bag studio**. Accounts share three design credits across their players. Administrators can grant additional credits. To enable image generation, use **Admin → AI bag designs → Settings** or the `FOURBAG_OPENAI_API_KEY` server environment variable. Image requests use the site's paid OpenAI account. Keep credentials on the server.
 
-To enable image generation, use **Admin → AI bag designs → Settings** or the `FOURBAG_OPENAI_API_KEY` server environment variable. Image requests use the site's paid OpenAI account. Keep API credentials on the server.
+## Run the regression suite
 
-## Release verification
+With a full checkout of the development branch and Node.js 22, run the following from the repository root. The tests use the R21.3 court stored on this branch as their reference. They do not require a live game or an account.
 
-`Fourbag-R21.1-Full-Install.zip` contains 11,196,714 bytes. Its SHA-256 checksum is `d1045d462f59a0d1473e4e8559d6e53aa281e437906900536a5ca3392650c810`.
-
-Browser tests used simulated phone sensors and a local image provider fixture. Verify motion behavior on your own phone and image generation with your configured OpenAI account.
+```sh
+baseline=$(mktemp -d)
+git show 6fade36a6468e370c0e95e1c7e9912b3ce1291d6:index.html > "$baseline/index.html"
+bash tests/check.sh "$baseline"
+```

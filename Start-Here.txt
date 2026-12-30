@@ -1,4 +1,4 @@
-FOURBAG R21.3  /  EASIER PHONE THROWS
+FOURBAG R22  /  THROW REVIEW AND CAMERA PLAY
 
 UPDATING A COURT THAT IS ALREADY INSTALLED
 
@@ -7,14 +7,58 @@ UPDATING A COURT THAT IS ALREADY INSTALLED
    document root. The ZIP has no enclosing folder. Remove the public
    copy of the ZIP after extraction.
 2. Leave .fourbag-private and the fourbag16_ tables in place.
-   Keep the current storage settings. R16 through R21.2 installations
+   Keep the current storage settings. R16 through R21.3 installations
    need no database changes or second install.
 3. Close old controller tabs. Hard-refresh the desktop court, confirm
-   R21.3 in its tab title and create new player links. If your host
+   R22 in its tab title and create new player links. If your host
    caches HTML, clear the cached index.html and phone.html as well.
    Scan the new QR for each player. Keep these links private.
-   If the old court is still open, load index.html?v=21.3 in the same
+   If the old court is still open, load index.html?v=22 in the same
    folder. Check the tab title before playing. No reinstall is needed.
+
+R22  /  THROW FEEDBACK AND CAMERA PLAY
+
+On the phone, open the player menu. Coaching gives one cue and Shot stats
+shows the result, energy, speed, wrist roll, launch angle and spin. Both
+start on. Each switch works on its own. Preferences stay in this browser
+for the saved player or guest seat. A dash means the reading is unavailable.
+A Touch throw has no measured wrist roll.
+
+The card appears after the court confirms the bag has settled. It clears
+after 5.5 seconds or at the next Grip. Rehearsals and replays use no bags.
+A queued or accepted throw can still be in flight. If the connection drops,
+let the phone check its status before trying again. If the court asks for
+review, check the last confirmed score there. If storage fails, retry the
+save before continuing. Playing without saving limits recovery on reload.
+
+The same R21.3 throw settings apply. Easy throws starts off. Step, Rotate
+and Align stay on the phone. The court shows live aim. Setup identifies
+which reference and speed curve are active. Check the retake preview
+before accepting. A retained power curve can still control carry.
+
+In Throw Lab, review the sight at Grip and lift, the launch line, first
+contact and final position. A later collision can change the score. The
+first settled position remains the basis for release feedback. Comparisons
+need three clean hits and three clean misses under matching conditions.
+Drops, poor samples and bag collisions are treated separately. No coaching
+cue automatically changes your settings.
+
+For a real board, map the board and enable Auto score. Share the spectator
+link from the court. The host waits for the bag to settle, typically about
+half a second of stillness after motion. It uses the last approach frames
+and the confirmed result to reconstruct a short throw for both views. The
+label identifies approximate contact time or the first stable observation.
+The arc and player position are estimates. A single board view cannot
+measure the full path or the actual stance. A centered, front-facing player
+camera can supply additional release timing and position evidence.
+
+When evidence is limited the player stays near center or the court shows
+only a zone estimate. Late viewers and viewers using reduced motion can see
+the result without a full animation. The presentation adds no points. Use
+Review or Undo to fix a mistaken detection. The spectator link carries game
+positions and timing. No camera video is needed for the reconstruction on
+the viewer's device. If recording locally, the event export includes landing
+estimates when available.
 
 FIRST INSTALL
 
@@ -527,7 +571,7 @@ up to 45 ms. Reset removes the adjustment. Tuning is local to this player
 and setup in the current match and clears on refresh. Profile calibration
 is saved separately. Scored throws do not train the adjustment.
 
-Save diagnostics downloads fourbag-motion.json with up to 12 recent throws
+Save diagnostics downloads fourbag-motion-R22-[time].json with up to 12 throws
 for this seat, settings and sensor summaries. It excludes names, account
 credentials and video. It is not sent to spectators or uploaded for review.
 For a field comparison use the same phone, throw line and board angle with
@@ -898,7 +942,7 @@ one wide shot.
 4. Throw one bag at a time. Wait for its result before the next throw.
    The system accepts a moving bag after it has been still for roughly
    half a second. Clear shelf arrivals first seen at rest get a longer check.
-   The 3D flight is simulated. Camera observations determine the points.
+   The host reconstructs the flight after confirming the camera score.
 
 The last bag leads to the scoreboard automatically. To correct a result, tap
 Review during the fly-in. Select Track, then Review recorded bags, or use Undo

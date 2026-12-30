@@ -1,4 +1,4 @@
-name: Verify Fourbag R21.3 on the R22 branch
+name: Verify Fourbag R22 on the R22 branch
 on:
   push:
     branches: [development/r22]
@@ -7,33 +7,63 @@ permissions:
   contents: write
 jobs:
   verify:
-    if: github.repository == 'davemt74-lang/fbag27' && startsWith(github.event.head_commit.message, 'Stage Fourbag R21.3 ')
+    if: github.repository == 'davemt74-lang/fbag27' && startsWith(github.event.head_commit.message, 'Stage Fourbag R22 ')
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
       - name: Verify the court and eight companion files
         run: |
           set -euo pipefail
           git apply --include=index.html .github/court.patch
           sha256sum --check <<'CHECK'
-          4b9730b865adc51ea344e3f43048b3943fffe4a7117c5a405eb4ead53c29e5cb  install.php
-          660829577e90314dc995666cef82a2f93aa7bf0c42a74ff9b4b8afb46c6509ec  index.html
-          15089bba5cdb4b519480e0fb0b89302347fd03ab229a4f66875c9382a68799c1  phone.html
+          74612f5f07e13e10bac7f2c152747f5551b34d072ec460b9b30818b3bf485e79  install.php
+          b1f706c6babb9f7ef60f60477234a522da78ecfb87d5c19fd4aa736eb629a630  index.html
+          4d5df1637646afb4d65f0ea0ef06d42e5be68340438aec4f022162f4c5f3817c  phone.html
           699525f59ed36c4a3f1c45d4f8bd7ad4c1b0fb963adecc1bdd3ff41045d965b2  accounts.php
           67a41528fcbaea3820fd79ea73692e8fbe4ab03ca38bcf6fc1ee30cb597ec6e9  mysql.php
-          ceb2c2ac8e02f63964152aa4f10170a94390bbf76c56bb80438f6a260af24621  phone.php
-          e91994ce2b86dd69d1a1d1a4150b2c10ee6225fca1384324a165f8eee4aea872  live.php
+          dc62b51b8d531d77844342d6feb88be91d3eb1945e549e756fb6af8ff46c5706  phone.php
+          f77d4a1956ad5dedca49bfe0dfbeb820aeb82eaaaa0397151246ab941644d02e  live.php
           701c4915ded6d05d0285aa8e9b9645f0078e82b23803376c2297960eb4c5fbf0  bag-art.php
-          0008419f7dfca7fa6ac7da0bd05684121e2f919e359179742dcaddd2e4bffd9e  Start-Here.txt
+          115ff8841be2dc9b8a4336263d0a99985c60987ef74776055dd39dd3d5334ac3  Start-Here.txt
           CHECK
           for file in *.php; do php -l "$file"; done
-      - name: Record the verified R21.3 court on the development branch
+      - name: Compare with the R21.3 installer
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 6fade36a6468e370c0e95e1c7e9912b3ce1291d6
+          baseline=$(mktemp -d)
+          git show HEAD^:index.html > "$baseline/index.html"
+          bash tests/check.sh "$baseline"
+      - name: Record the verified R22 court on the development branch
         run: |
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add index.html
           git rm .github/court.patch
-          git commit -m 'Verify Fourbag R21.3 against all nine installer files'
+          git commit -m 'Verify Fourbag R22 against all nine installer files'
           git push origin HEAD:refs/heads/development/r22
+
+      - name: Package, verify and publish R22 for testing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          file=Fourbag-R22-Full-Install.zip
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+          files = ['install.php', 'index.html', 'phone.html', 'accounts.php', 'mysql.php', 'phone.php', 'live.php', 'bag-art.php', 'Start-Here.txt']
+          with ZipFile('Fourbag-R22-Full-Install.zip','x') as z:
+              for name in files:
+                  info = ZipInfo(name, (2026,12,30,22,0,0))
+                  info.external_attr = 0o100644 << 16
+                  z.writestr(info, Path(name).read_bytes(), compress_type=ZIP_DEFLATED, compresslevel=6)
+          PY
+          echo "5d104bef41a417f2c2f73f25a4fbf182cfcccdcb8afe1413d1fbf91279ed1ef6  $file" | sha256sum --check
+          gh release create R22 "$file" --repo "$GITHUB_REPOSITORY" --target "$(git rev-parse HEAD)" --prerelease --title 'Fourbag R22 — Phone feedback and throw review' --notes-file tests/R22.md
+          gh release download R22 -R "$GITHUB_REPOSITORY" -p "$file" -D "$RUNNER_TEMP/verify"
+          cmp "$file" "$RUNNER_TEMP/verify/$file"
