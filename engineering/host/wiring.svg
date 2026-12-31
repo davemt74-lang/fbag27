@@ -1,0 +1,158 @@
+<svg width="1800" height="1340" viewBox="0 0 1800 1340" xmlns="http://www.w3.org/2000/svg" role="img"><title>Fourbag R23 / Low-voltage prototype interconnect</title><desc>Single host connected to Ethernet, HDMI display and a powered hub. Dual cameras, optional infrared touch and USB audio use separate ports. See power domains P1 to P4 and harness IDs in components.csv.</desc>
+<rect x="0" y="0" width="1800" height="1340" rx="0" fill="#f6f8f6" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="1800" height="122" rx="0" fill="#102936" stroke="none" stroke-width="2"/>
+<path d="M 52 83 l 23 -47 h 9 l -23 47 Z" fill="#ffc64a"/>
+<path d="M 68 83 l 23 -47 h 9 l -23 47 Z" fill="#ffc64a"/>
+<path d="M 84 83 l 23 -47 h 9 l -23 47 Z" fill="#ffc64a"/>
+<path d="M 100 83 l 23 -47 h 9 l -23 47 Z" fill="#ffc64a"/>
+<text x="151" y="65" font-size="37" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="white" text-anchor="start">FOURBAG   /   R23 ELECTRONICS</text>
+<text x="153" y="95" font-size="17" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="#c8f2e9" text-anchor="start">SINGLE UNIT    •    PROTOTYPE HARNESS    /    CONNECTOR PLAN</text>
+<text x="1746" y="58" font-size="24" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="white" text-anchor="end">DATA + LOW VOLTAGE</text>
+<text x="1746" y="92" font-size="17" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="#ffc64a" text-anchor="end">02     /     EXTERNAL ADAPTERS ONLY</text>
+<text x="55" y="175" font-size="20" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="#007b72" text-anchor="start">01    INPUT AND SERVICE</text>
+<text x="621" y="175" font-size="20" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="#007b72" text-anchor="start">02    HOST TRAY</text>
+<text x="1287" y="175" font-size="20" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="#007b72" text-anchor="start">03    DEVICES</text>
+<rect x="55" y="213" width="410" height="123" rx="12" fill="white" stroke="#cad7d9" stroke-width="2"/>
+<text x="75" y="242" font-size="16" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="#007b72" text-anchor="start">C01R   →   W01</text>
+<text x="75" y="276" font-size="23" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="#132f3b" text-anchor="start">Wired LAN</text>
+<text x="75" y="306" font-size="17" font-family="DejaVu Sans,sans-serif" font-weight="400" fill="#4a6771" text-anchor="start">RJ45  /  Cat 6  /  no PoE</text>
+<rect x="55" y="373" width="410" height="123" rx="12" fill="white" stroke="#cad7d9" stroke-width="2"/>
+<text x="75" y="402" font-size="16" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="#007b72" text-anchor="start">E02    /    PI CONFIGURATION</text>
+<text x="75" y="436" font-size="23" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="#132f3b" text-anchor="start">Boot + recovery</text>
+<text x="75" y="466" font-size="17" font-family="DejaVu Sans,sans-serif" font-weight="400" fill="#4a6771" text-anchor="start">High-endurance microSD and spare</text>
+<rect x="55" y="543" width="410" height="385" rx="12" fill="white" stroke="#cad7d9" stroke-width="2"/>
+<text x="77" y="580" font-size="17" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="#007b72" text-anchor="start">ROUTE KEY</text>
+<rect x="77" y="609" width="62" height="34" rx="6" fill="#e8f5f2" stroke="none" stroke-width="2"/>
+<text x="108" y="632" font-size="16" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="#007b72" text-anchor="middle">W01</text>
+<text x="154" y="634" font-size="20" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="#132f3b" text-anchor="start">Signal raceway</text>
+<text x="78" y="666" font-size="17" font-family="DejaVu Sans,sans-serif" font-weight="400" fill="#4a6771" text-anchor="start">HDMI, USB and network</text>
+<rect x="77" y="703" width="62" height="34" rx="6" fill="#e8f5f2" stroke="none" stroke-width="2"/>
+<text x="108" y="726" font-size="16" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="#007b72" text-anchor="middle">W02</text>
+<text x="154" y="728" font-size="20" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="#132f3b" text-anchor="start">DC raceway</text>
+<text x="78" y="760" font-size="17" font-family="DejaVu Sans,sans-serif" font-weight="400" fill="#4a6771" text-anchor="start">Keep adapter outputs separate</text>
+<rect x="77" y="797" width="62" height="34" rx="6" fill="#e8f5f2" stroke="none" stroke-width="2"/>
+<text x="108" y="820" font-size="16" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="#007b72" text-anchor="middle">W03</text>
+<text x="154" y="822" font-size="20" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="#132f3b" text-anchor="start">Service loop</text>
+<text x="78" y="854" font-size="17" font-family="DejaVu Sans,sans-serif" font-weight="400" fill="#4a6771" text-anchor="start">Leave slack for tray removal</text>
+<text x="78" y="904" font-size="17" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="#007b72" text-anchor="start">Label both ends of every lead.</text>
+<rect x="621" y="213" width="479" height="287" rx="13" fill="#102936" stroke="none" stroke-width="2"/>
+<text x="645" y="249" font-size="17" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="#c8f2e9" text-anchor="start">E01   /   E02     •     FIT ONE HOST</text>
+<rect x="1034" y="225" width="48" height="32" rx="6" fill="#955619" stroke="none" stroke-width="2"/>
+<text x="1058" y="247" font-size="17" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="white" text-anchor="middle">P1</text>
+<text x="645" y="296" font-size="27" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="white" text-anchor="start">Raspberry Pi 5  ·  8 GB</text>
+<text x="645" y="330" font-size="19" font-family="DejaVu Sans,sans-serif" font-weight="400" fill="white" text-anchor="start">Active Cooler  /  ventilated carrier</text>
+<path d="M 646 357 L 1076 357" fill="none" stroke="#43636d" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<text x="645" y="396" font-size="21" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="white" text-anchor="start">Alternate   ·   Linux x86-64</text>
+<text x="645" y="429" font-size="18" font-family="DejaVu Sans,sans-serif" font-weight="400" fill="white" text-anchor="start">16 GB RAM  /  SSD  /  own DC supply</text>
+<text x="645" y="470" font-size="17" font-family="DejaVu Sans,sans-serif" font-weight="400" fill="#c8f2e9" text-anchor="start">150 × 150 × 60 mm host body limit</text>
+<rect x="621" y="565" width="479" height="363" rx="12" fill="white" stroke="#cad7d9" stroke-width="2"/>
+<text x="645" y="601" font-size="17" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="#007b72" text-anchor="start">E03   /   POWERED USB 3 HUB</text>
+<rect x="1034" y="576" width="48" height="32" rx="6" fill="#955619" stroke="none" stroke-width="2"/>
+<text x="1058" y="598" font-size="17" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="white" text-anchor="middle">P2</text>
+<text x="645" y="642" font-size="24" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="#132f3b" text-anchor="start">Four downstream ports</text>
+<path d="M 644 663 L 1075 663" fill="none" stroke="#cad7d9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<text x="646" y="696" font-size="17" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="#007b72" text-anchor="start">01</text>
+<text x="698" y="696" font-size="18" font-family="DejaVu Sans,sans-serif" font-weight="400" fill="#132f3b" text-anchor="start">Board   ·   UVC video</text>
+<path d="M 644 728 L 1075 728" fill="none" stroke="#cad7d9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<text x="646" y="761" font-size="17" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="#007b72" text-anchor="start">02</text>
+<text x="698" y="761" font-size="18" font-family="DejaVu Sans,sans-serif" font-weight="400" fill="#132f3b" text-anchor="start">Player   ·   UVC video</text>
+<path d="M 644 793 L 1075 793" fill="none" stroke="#cad7d9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<text x="646" y="826" font-size="17" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="#007b72" text-anchor="start">03</text>
+<text x="698" y="826" font-size="18" font-family="DejaVu Sans,sans-serif" font-weight="400" fill="#132f3b" text-anchor="start">Touch   ·   optional HID</text>
+<path d="M 644 858 L 1075 858" fill="none" stroke="#cad7d9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<text x="646" y="891" font-size="17" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="#007b72" text-anchor="start">04</text>
+<text x="698" y="891" font-size="18" font-family="DejaVu Sans,sans-serif" font-weight="400" fill="#132f3b" text-anchor="start">Sound   ·   optional USB audio</text>
+<rect x="1287" y="213" width="458" height="123" rx="12" fill="white" stroke="#cad7d9" stroke-width="2"/>
+<text x="1307" y="242" font-size="16" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="#007b72" text-anchor="start">D02   /   D03   /   D04</text>
+<text x="1307" y="276" font-size="23" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="#132f3b" text-anchor="start">24 in display</text>
+<text x="1307" y="306" font-size="17" font-family="DejaVu Sans,sans-serif" font-weight="400" fill="#4a6771" text-anchor="start">1080p HDMI input  /  active 16:9</text>
+<rect x="1679" y="222" width="48" height="32" rx="6" fill="#955619" stroke="none" stroke-width="2"/>
+<text x="1703" y="244" font-size="17" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="white" text-anchor="middle">P3</text>
+<rect x="1287" y="361" width="458" height="123" rx="12" fill="white" stroke="#cad7d9" stroke-width="2"/>
+<text x="1307" y="390" font-size="16" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="#007b72" text-anchor="start">V5L   +   V5R    •    DOWNWARD</text>
+<text x="1307" y="424" font-size="23" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="#132f3b" text-anchor="start">Board camera</text>
+<text x="1307" y="454" font-size="17" font-family="DejaVu Sans,sans-serif" font-weight="400" fill="#4a6771" text-anchor="start">V01 module  /  V02 lens  /  C07 lead</text>
+<rect x="1287" y="509" width="458" height="123" rx="12" fill="white" stroke="#cad7d9" stroke-width="2"/>
+<text x="1307" y="538" font-size="16" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="#007b72" text-anchor="start">V6L   +   V6R    •    OUTWARD</text>
+<text x="1307" y="572" font-size="23" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="#132f3b" text-anchor="start">Player camera</text>
+<text x="1307" y="602" font-size="17" font-family="DejaVu Sans,sans-serif" font-weight="400" fill="#4a6771" text-anchor="start">V03 module  /  V04 lens  /  D07 port</text>
+<rect x="1287" y="657" width="458" height="123" rx="12" fill="#e8f5f2" stroke="#cad7d9" stroke-width="2"/>
+<text x="1307" y="686" font-size="16" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="#007b72" text-anchor="start">OPTION   /   D01   +   D03</text>
+<text x="1307" y="720" font-size="23" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="#132f3b" text-anchor="start">Infrared touch frame</text>
+<text x="1307" y="750" font-size="17" font-family="DejaVu Sans,sans-serif" font-weight="400" fill="#4a6771" text-anchor="start">USB HID  /  in front of the shield</text>
+<rect x="1287" y="805" width="458" height="123" rx="12" fill="#e8f5f2" stroke="#cad7d9" stroke-width="2"/>
+<text x="1307" y="834" font-size="16" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="#007b72" text-anchor="start">OPTION   /   E04   +   D05 PAIR</text>
+<text x="1307" y="868" font-size="23" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="#132f3b" text-anchor="start">USB audio + amplifier</text>
+<text x="1307" y="898" font-size="17" font-family="DejaVu Sans,sans-serif" font-weight="400" fill="#4a6771" text-anchor="start">A1 left → D05L    /    A2 right → D05R</text>
+<rect x="1679" y="814" width="48" height="32" rx="6" fill="#955619" stroke="none" stroke-width="2"/>
+<text x="1703" y="836" font-size="17" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="white" text-anchor="middle">P4</text>
+<path d="M 465 275 L 621 275" fill="none" stroke="#007b72" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<circle cx="465" cy="275" r="6" fill="#007b72"/>
+<circle cx="621" cy="275" r="6" fill="#007b72"/>
+<rect x="519" y="259" width="48" height="32" rx="6" fill="#007b72" stroke="none" stroke-width="2"/>
+<text x="543" y="281" font-size="17" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="white" text-anchor="middle">J1</text>
+<path d="M 465 433 L 621 433" fill="none" stroke="#4a6771" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6"/>
+<rect x="518" y="416" width="50" height="33" rx="1" fill="#f6f8f6" stroke="none" stroke-width="2"/>
+<text x="543" y="440" font-size="17" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="#4a6771" text-anchor="middle">SD</text>
+<path d="M 1100 275 L 1287 275" fill="none" stroke="#007b72" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<circle cx="1100" cy="275" r="6" fill="#007b72"/>
+<circle cx="1287" cy="275" r="6" fill="#007b72"/>
+<rect x="1169" y="259" width="48" height="32" rx="6" fill="#007b72" stroke="none" stroke-width="2"/>
+<text x="1193" y="281" font-size="17" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="white" text-anchor="middle">J2</text>
+<path d="M 859 500 L 859 565" fill="none" stroke="#007b72" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<circle cx="859" cy="500" r="6" fill="#007b72"/>
+<circle cx="859" cy="565" r="6" fill="#007b72"/>
+<rect x="835" y="516" width="48" height="32" rx="6" fill="#007b72" stroke="none" stroke-width="2"/>
+<text x="859" y="538" font-size="17" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="white" text-anchor="middle">J3</text>
+<path d="M 1100 690 L 1133 690 L 1133 422 L 1287 422" fill="none" stroke="#007b72" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<circle cx="1100" cy="690" r="6" fill="#007b72"/>
+<circle cx="1287" cy="422" r="6" fill="#007b72"/>
+<rect x="1109" y="540" width="48" height="32" rx="6" fill="#007b72" stroke="none" stroke-width="2"/>
+<text x="1133" y="562" font-size="17" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="white" text-anchor="middle">J4</text>
+<path d="M 1100 755 L 1174 755 L 1174 570 L 1287 570" fill="none" stroke="#007b72" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<circle cx="1100" cy="755" r="6" fill="#007b72"/>
+<circle cx="1287" cy="570" r="6" fill="#007b72"/>
+<rect x="1150" y="646" width="48" height="32" rx="6" fill="#007b72" stroke="none" stroke-width="2"/>
+<text x="1174" y="668" font-size="17" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="white" text-anchor="middle">J5</text>
+<path d="M 1100 820 L 1214 820 L 1214 718 L 1287 718" fill="none" stroke="#007b72" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<circle cx="1100" cy="820" r="6" fill="#007b72"/>
+<circle cx="1287" cy="718" r="6" fill="#007b72"/>
+<rect x="1190" y="753" width="48" height="32" rx="6" fill="#007b72" stroke="none" stroke-width="2"/>
+<text x="1214" y="775" font-size="17" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="white" text-anchor="middle">J6</text>
+<path d="M 1100 885 L 1253 885 L 1253 867 L 1287 867" fill="none" stroke="#007b72" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<circle cx="1100" cy="885" r="6" fill="#007b72"/>
+<circle cx="1287" cy="867" r="6" fill="#007b72"/>
+<rect x="1229" y="860" width="48" height="32" rx="6" fill="#007b72" stroke="none" stroke-width="2"/>
+<text x="1253" y="882" font-size="17" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="white" text-anchor="middle">J7</text>
+<path d="M 55 965 L 1745 965" fill="none" stroke="#cad7d9" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<text x="55" y="1007" font-size="21" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="#955619" text-anchor="start">04    INDEPENDENT POWER DOMAINS</text>
+<text x="1745" y="1006" font-size="17" font-family="DejaVu Sans,sans-serif" font-weight="400" fill="#4a6771" text-anchor="end">Design allowances only   /   verify actual nameplates and connector fit</text>
+<rect x="55" y="1035" width="407" height="143" rx="12" fill="#fff7e5" stroke="#e4cea1" stroke-width="2"/>
+<rect x="76" y="1055" width="48" height="32" rx="6" fill="#955619" stroke="none" stroke-width="2"/>
+<text x="100" y="1077" font-size="17" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="white" text-anchor="middle">P1</text>
+<text x="145" y="1078" font-size="21" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="#132f3b" text-anchor="start">Host</text>
+<text x="77" y="1123" font-size="18" font-family="DejaVu Sans,sans-serif" font-weight="400" fill="#132f3b" text-anchor="start">Pi supply · 5.1 V × 5 A</text>
+<text x="77" y="1154" font-size="17" font-family="DejaVu Sans,sans-serif" font-weight="400" fill="#4a6771" text-anchor="start">x86 uses its own adapter</text>
+<rect x="482" y="1035" width="407" height="143" rx="12" fill="#fff7e5" stroke="#e4cea1" stroke-width="2"/>
+<rect x="503" y="1055" width="48" height="32" rx="6" fill="#955619" stroke="none" stroke-width="2"/>
+<text x="527" y="1077" font-size="17" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="white" text-anchor="middle">P2</text>
+<text x="572" y="1078" font-size="21" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="#132f3b" text-anchor="start">Powered hub</text>
+<text x="504" y="1123" font-size="18" font-family="DejaVu Sans,sans-serif" font-weight="400" fill="#132f3b" text-anchor="start">24 W allowance incl. USB loads</text>
+<text x="504" y="1154" font-size="17" font-family="DejaVu Sans,sans-serif" font-weight="400" fill="#4a6771" text-anchor="start">Check current by port</text>
+<rect x="909" y="1035" width="407" height="143" rx="12" fill="#fff7e5" stroke="#e4cea1" stroke-width="2"/>
+<rect x="930" y="1055" width="48" height="32" rx="6" fill="#955619" stroke="none" stroke-width="2"/>
+<text x="954" y="1077" font-size="17" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="white" text-anchor="middle">P3</text>
+<text x="999" y="1078" font-size="21" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="#132f3b" text-anchor="start">Monitor</text>
+<text x="931" y="1123" font-size="18" font-family="DejaVu Sans,sans-serif" font-weight="400" fill="#132f3b" text-anchor="start">36 W display allowance</text>
+<text x="931" y="1154" font-size="17" font-family="DejaVu Sans,sans-serif" font-weight="400" fill="#4a6771" text-anchor="start">Confirm panel voltage</text>
+<rect x="1336" y="1035" width="407" height="143" rx="12" fill="#fff7e5" stroke="#e4cea1" stroke-width="2"/>
+<rect x="1357" y="1055" width="48" height="32" rx="6" fill="#955619" stroke="none" stroke-width="2"/>
+<text x="1381" y="1077" font-size="17" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="white" text-anchor="middle">P4</text>
+<text x="1426" y="1078" font-size="21" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="#132f3b" text-anchor="start">Auxiliaries</text>
+<text x="1358" y="1123" font-size="18" font-family="DejaVu Sans,sans-serif" font-weight="400" fill="#132f3b" text-anchor="start">12 V × 2 A allowance · E04</text>
+<text x="1358" y="1154" font-size="17" font-family="DejaVu Sans,sans-serif" font-weight="400" fill="#4a6771" text-anchor="start">F1 fan E05 + optional amp</text>
+<rect x="55" y="1202" width="1690" height="94" rx="10" fill="#102936" stroke="none" stroke-width="2"/>
+<text x="78" y="1240" font-size="18" font-family="DejaVu Sans,sans-serif" font-weight="700" fill="#ffc64a" text-anchor="start">BENCH FIRST</text>
+<text x="250" y="1240" font-size="19" font-family="DejaVu Sans,sans-serif" font-weight="400" fill="white" text-anchor="start">Use both cameras at 720p30. Check stream format and bus speed before increasing resolution.</text>
+<text x="250" y="1271" font-size="17" font-family="DejaVu Sans,sans-serif" font-weight="400" fill="#c8f2e9" text-anchor="start">If a shared USB 2 path drops frames, test J5 directly on the second USB 3 host port and recheck the host current budget.</text>
+</svg>

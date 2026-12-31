@@ -70,6 +70,7 @@ function request(): array {
         'bagGrant'=>['id','count','requestId'],
         'register'=>['username','password'], 'login'=>['username','password'], 'logout'=>[],
         'password'=>['current','password'], 'recover'=>['username','code','password'],
+        'adminDesk23'=>['section','query','filter','account','player','page'],
         'adminList'=>[], 'registration'=>['enabled'], 'suspend'=>['id','suspended'],
         'resetPassword'=>['id'], 'profiles'=>[],
         'storageInfo'=>[], 'storageTest'=>['host','database','dbUser','dbPass'],
@@ -471,9 +472,82 @@ function rosterPath(string $dir, array $user): string {
     if (!is_string($id) || !preg_match('/^[0-9a-f]{32}$/D',$id)) fail(503, STORAGE_ERROR);
     return $dir . '/players-' . $id . '.json';
 }
+// Fourbag admin. The normal session, request shape and CSRF rules also apply.
+function deskFiles23(string $dir,array $users):Generator {
+    foreach($users as $u)foreach(readDiskJson(rosterPath($dir,$u),[]) as $profile)yield [$u['id'],$profile];
+}
+function adminDesk23(object $p,string $dir,array $db,array $user):never {
+    if(!$user['admin'])fail(403,'Administrator access required.');
+    $allowed=['home'=>[''],'accounts'=>['','active','suspended','admin'],
+        'players'=>['','left','right','archived'],'results'=>['','ten','astro','high']];
+    need(is_string($p->section)&&isset($allowed[$p->section])&&in_array($p->filter,$allowed[$p->section],true));
+    need(is_int($p->page)&&$p->page>=0&&$p->page<=1000000);
+    need(is_string($p->query)&&preg_match('/^[^\p{C}]{0,64}$/uD',$p->query)===1);
+    foreach([$p->account,$p->player] as $id)need(is_string($id)&&($id===''||preg_match('/^[a-f0-9]{32}$/D',$id)===1));
+    if($p->account!==''&&!isset($db['users'][$p->account]))fail(404,'Account unavailable.');
+    $p->query=trim($p->query);
+    $match=static fn(string $v)=>$p->query===''||stripos($v,$p->query)!==false;
+    $limit=$p->section==='home'?7:12;
+    $offset=$p->page*$limit;
+    $users=[];$players=[];$games=[];$matched=[];$suspended=0;$archived=0;$bags=0;$hits=0;$results=0;
+    foreach($db['users'] as $u){
+        $users[$u['id']]=publicUser($u)+['created'=>$u['created']??null,'lastLogin'=>$u['lastLogin']??null,
+            'suspended'=>(bool)$u['suspended'],'profiles'=>0,'results'=>0];
+        if($u['suspended'])++$suspended;
+    }
+    $reading=in_array($p->section,['home','results'],true);
+    $mysql=CourtStore::$active;
+    $roster=$mysql?$mysql->deskRoster23():deskFiles23($dir,$users);
+    foreach($roster as [$uid,$r]){
+        if(!isset($users[$uid]))continue;
+        $t=array_map('intval',array_intersect_key($r['stats']??[],freshStats()))+freshStats();
+        $pid=$r['id'];
+        $players[$pid]=['id'=>$pid,'account'=>$uid,'username'=>$users[$uid]['username'],
+            'name'=>$r['name'],'hand'=>$r['hand'],'archived'=>(bool)$r['archived'],'stats'=>$t];
+        if($r['archived'])++$archived;
+        else ++$users[$uid]['profiles'];
+        $results+=$t['games'];$users[$uid]['results']+=$t['games'];
+        $bags+=$t['bags'];$hits+=$t['hits'];
+        if(($p->account!==''&&$uid!==$p->account)||($p->player!==''&&$pid!==$p->player)
+            ||!$match($users[$uid]['username'].' '.$r['name']))continue;
+        if($p->section==='players'&&($p->filter===''||$p->filter===$r['hand']||($p->filter==='archived'&&$r['archived'])))
+            $matched[]=$players[$pid];
+        if(!$mysql&&$reading){
+            foreach($r['history']??[] as $row)if($p->filter===''||$p->filter===$row['mode'])$games[]=[$pid,$row];
+        }
+    }
+    if($p->player!==''&&(!isset($players[$p->player])||($p->account!==''&&$players[$p->player]['account']!==$p->account)))
+        fail(404,'Player unavailable.');
+    $totals=['accounts'=>count($users),'suspended'=>$suspended,'players'=>count($players)-$archived,
+             'archived'=>$archived,'results'=>$results,'bags'=>$bags,'hits'=>$hits];
+    if($reading){
+        if($mysql)[$count,$games]=$mysql->deskResults23($p,$limit,$offset);
+        else {
+            $count=count($games);
+            usort($games,static fn($a,$b)=>$b[1]['at']<=>$a[1]['at'] ?: strcmp($a[0],$b[0]) ?: strcmp($a[1]['match'],$b[1]['match']));
+            $games=array_slice($games,$offset,$limit);
+        }
+        foreach($games as [$pid,$row]){
+            if(!isset($players[$pid]))continue;
+            $matched[]=array_intersect_key($players[$pid],array_flip(['name','id','account','username','archived']))+
+                array_intersect_key($row,array_flip(['at','mode','outcome','score','bags','hits','bonus','spares','strikes']));
+        }
+    }else{
+        if($p->section==='accounts'){
+            foreach($users as $u)if($match($u['username'])&&match($p->filter){
+                'active'=>!$u['suspended'],'suspended'=>$u['suspended'],'admin'=>$u['admin'],default=>true})$matched[]=$u;
+            usort($matched,static fn($a,$b)=>$b['lastLogin']<=>$a['lastLogin'] ?: strcasecmp($a['username'],$b['username']));
+        }else usort($matched,static fn($a,$b)=>$b['stats']['games']<=>$a['stats']['games'] ?: strcasecmp($a['name'],$b['name']) ?: strcmp($a['id'],$b['id']));
+        $count=count($matched);$matched=array_slice($matched,$offset,$limit);
+    }
+    response($db,$user,['totals'=>$totals,'items'=>$matched,'count'=>$count,'pageSize'=>$limit,'page'=>$p->page,
+      'engine'=>$mysql?'MySQL':'Files','account'=>$users[$p->account]??null,'player'=>$players[$p->player]??null]);
+}
+
 function administration(object $p,string $dir,array $db,array $user): never {
     if (!$user['admin']) fail(403, 'Administrator access required.');
     $extra = [];
+    if ($p->op === 'adminDesk23') adminDesk23($p,$dir,$db,$user);
     if ($p->op === 'adminList') {
         $list = [];
         $aggregate=CourtStore::$active?->adminCounts();
@@ -916,7 +990,7 @@ function run(): never {
         BagArt21::route($p,$dir,$db,$user,$lock);
     }
     if (in_array($p->op,['storageInfo','storageTest','storageEnable'],true))databaseOps($p,$dir,$db,$user);
-    if (in_array($p->op,['adminList','registration','suspend','resetPassword'],true))
+    if (in_array($p->op,['adminDesk23','adminList','registration','suspend','resetPassword'],true))
         administration($p,$dir,$db,$user);
     if (in_array($p->op,['venues','saveCourt','removeCourt','setStaff'],true)) venueSettings($dir,$db,$user,$p);
     if (in_array($p->op,['courtList','courtPulse','courtAction'],true)) opsRequest($dir,$db,$user,$p);

@@ -1,12 +1,12 @@
-# Fourbag R22.2
+# Fourbag R23
 
 Fourbag is a 3D beanbag game for one to four players. Play 10 Frame, 35 High or Astro, practice with a phone in Throw Lab, or share a live spectator view of a physical board.
 
-**[Full installer](https://github.com/davemt74-lang/fbag27/releases/download/R22.2/Fourbag-R22.2-Full-Install.zip)** · [Release and test results](tests/R22.2.md) · [Previous release](tests/R22.1.md) · [Installation and play guide](Start-Here.txt)
+[Full installer](https://github.com/davemt74-lang/fbag27/releases/download/R23/Fourbag-R23-Full-Install.zip) · [Engineering kit](https://github.com/davemt74-lang/fbag27/releases/download/R23/Fourbag-R23-Engineering.zip) · [Release notes](tests/R23.md) · [Installation guide](Start-Here.txt)
 
-R22.2 is a prerelease on `development/r22`. It keeps the R21.3 throw model, scoring and Easy throws option. It adds private phone feedback, more detailed throw review, reconnect support and a landing-based presentation for camera games.
+R23 is a prerelease on `development/r22`. It combines [R22.3 gameplay](engineering/Gameplay-guide.md) with [single-unit CAD and electronics](engineering/README.md). The default game still uses the established throw model, scoring and Easy throws option. Use **Admin** on the home screen after admin sign-in. For the physical unit start at `index.html?v=23&unit=r23`. View the design at `cabinet.html`. The mechanical and computer packages are for bench qualification.
 
-### What to try in R22.2
+### Phone and motion features
 
 - Turn on **Shot stats** in the phone player menu. Check energy, bag joules, wrist speed and signed release timing during play. The settled card adds roll, launch angle, speed and spin. Reopen **Last shot** to see arm speed, momentum and efficiency. **Coaching** works independently.
 - With **Side** selected in Throw Lab, swing with a level phone. Compare this with a small wrist adjustment and a wide rotating backswing. The avatar uses a separate visual pose for the elbow, shoulder, hips, knees and balance arm.
@@ -30,8 +30,8 @@ After a saved step or turn, the previous release marker clears and the live guid
 
 ## Installation
 
-- **Upgrade** — Finish the current game. Back up the document root, private folder and database. Extract all nine files together into the document root. Leave the private directory and database in place. Upgrades from R21.3 or R22 require no schema change. Remove the uploaded ZIP, clear cached HTML and open `index.html?v=22.2`. Check for R22.2 on both devices and scan fresh player QR codes.
-- **Fresh install** — Use an HTTPS host with PHP 8.1 or later, PDO MySQL and file sessions. Create an empty database and a dedicated user. Upload the nine files and visit `install.php` to check the connection and create the first administrator. Keep the site private until setup finishes.
+- **Upgrade** — Finish the current game. Back up the document root, private folder and database. Extract all eleven files together into the document root. Leave the private directory and database in place. Upgrades from R21.3 or R22 require no schema change. Remove the uploaded ZIP, clear cached HTML and open `index.html?v=23`. Check for R23 on both devices and scan fresh player QR codes.
+- **Fresh install** — Use an HTTPS host with PHP 8.1 or later, PDO MySQL and file sessions. Create an empty database and a dedicated user. Upload the eleven files and visit `install.php` to check the connection and create the first administrator. Keep the site private until setup finishes.
 - **Rollback** — Restore the backed-up public files together between games. Keep existing player data and issue new links. Keep `.fourbag-private` outside the document root and out of version control.
 
 ## First phone game
@@ -56,7 +56,7 @@ Choose a saved player in **My players** and open **Bag studio**. Accounts share 
 
 ## Run the regression suite
 
-With a full checkout of the development branch and Node.js 22, run the following from the repository root. The tests use the R21.3 court stored on this branch as their reference. They do not require a live game or an account.
+With a full checkout of the development branch and Node.js 22, run the following from the repository root. The tests use the R21.3 court and subsequent releases as references. They do not require a live game or an account.
 
 ```sh
 baseline=$(mktemp -d)
@@ -70,4 +70,10 @@ node tests/cal222.js .
 node tests/cam222.js .
 node tests/stats222.js .
 php tests/stats222.php .
+git show R22.2:index.html > "$baseline/index.html"
+node tests/gameplay23.js . "$baseline"
+python3 tests/admin23.py .
+php tests/sql23.php .
+python3 engineering/host/test_host.py
+python3 tests/unit23.py
 ```

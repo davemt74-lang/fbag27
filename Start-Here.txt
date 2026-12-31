@@ -1,22 +1,61 @@
-FOURBAG R22.2  /  PHONE STATS, BODY MOTION AND THROW REVIEW
+FOURBAG R23  /  SINGLE GAME UNIT, ADMIN AND R22.3 GAMEPLAY
+
+This installer includes R22.3. The normal court still opens in index.html.
+The alternate cabinet start is opt-in. Throwing power, flight physics
+and the simulated landing surfaces have not been retuned.
 
 UPDATING A COURT THAT IS ALREADY INSTALLED
 
 1. Finish any games and back up the site, private folder and database.
-   Extract all nine public files together in your existing Fourbag
+   Extract all eleven public files together in your existing Fourbag
    document root. The ZIP has no enclosing folder. Remove the public
    copy of the ZIP after extraction.
 2. Leave .fourbag-private and the fourbag16_ tables in place.
    Keep the current storage settings. R16 through R22 installations
    need no database changes or second install.
 3. Close old controller tabs. Hard-refresh the desktop court, confirm
-   R22.2 in its tab title and create new player links. If your host
+   R23 in its tab title and create new player links. If your host
    caches HTML, clear the cached index.html and phone.html as well.
    Scan the new QR for each player. Keep these links private.
-   If the old court is still open, load index.html?v=22.2 in the same
+   If the old court is still open, load index.html?v=23 in the same
    folder. Check the tab title before playing. No reinstall is needed.
 
-FIRST TEST  /  THROW LAB AT 15 FT
+OPEN THE NEW TOOLS
+
+Admin      Sign in as an administrator, then use Admin on the home
+           screen or open admin.html. Check player history and saved
+           results. Account recovery, suspension and credits affect real
+           accounts. Use a test account to check these actions.
+Cabinet    In Admin, choose Cabinet for simultaneous local video tests.
+           Stop the previews before you start a game. The computer
+           report is optional. It reads one JSON file in the browser.
+CAD        Open cabinet.html. Try Board optics and Player optics, click
+           a part, or switch shelf geometry. The CAD model is a prototype.
+           Files for CAD and the computer are in the separate engineering
+           ZIP. Keep those files off your public server.
+Real board Open index.html?v=23&unit=r23 for single-unit startup. Choose
+           the game, set player count and use guest names if desired.
+           Use Track, select two distinct cameras, then confirm the five
+           resting centers before capturing the empty board. Use Map
+           manually if the camera cannot resolve the yellow lines. Recheck
+           after any camera or shelf adjustment. Verify with bags on each
+           shelf. You can still enter and correct the result by hand.
+
+R22.3  /  FIRST CHECKS IN THROW LAB
+
+Turn on Shot stats in the phone player menu. Coaching and Result pulse
+are independent. Result pulse starts off and flashes the phone border
+when a bag lands. A brief vibration depends on browser support. Open
+Last shot to compare confirmed bags this turn. The comparison clears on
+a controller reload or player change.
+
+In Side view, hold a wide backswing, then slowly return your arm to
+your side. Try three comparable practice throws with Learning enabled.
+Use for avatar only adjusts the displayed rhythm for this hand and game.
+Clear rhythm undoes it. This step is optional. Coaching can compare
+repeated misses with matched hits. It does not change the throw.
+
+THROW LAB AT 15 FT
 
 Open the player icon on the phone. Enable Shot stats. Coaching is a
 separate switch. Hold Grip for a swing and lift only your thumb. The
@@ -58,8 +97,8 @@ estimate. Corrections and late arrivals do not trigger a second throw.
 
 R22.2  /  PHONE ALIGNMENT AND SCALE
 
-Close the previous controller tab. The new QR link includes v=22.2.
-Check for R22.2 below the Fourbag logo. The controller locks page zoom
+Close the previous controller tab. The new QR link includes v=23.
+Check for R23 below the Fourbag logo. The controller locks page zoom
 at 1x. You can still turn the phone and scroll within an open sheet.
 
 Use Step or Rotate, or open Align and choose Apply alignment. Wait for
@@ -150,10 +189,12 @@ UPLOAD THE COMPLETE PACKAGE
 
 1. Find the document root assigned to fourbag.com in cPanel. The exact
    folder depends on your hosting account. Back up existing files there.
-2. Place all nine files directly in that folder, together.
+2. Place all eleven files directly in that folder, together.
 
    install.php       Installation wizard
-   index.html        Game and administration
+   index.html        Game court and advanced settings
+   admin.html        Administration and cabinet diagnostics
+   cabinet.html      Interactive game unit CAD viewer
    phone.html        Player controller
    accounts.php      Accounts and player data
    mysql.php         Table definitions and database storage

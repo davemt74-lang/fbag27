@@ -1,0 +1,342 @@
+{
+  "variant": "level",
+  "parts": 85,
+  "shapeValidity": true,
+  "overlapCubicInches": [],
+  "boardGeometry": {
+    "tiltDeg": 60,
+    "lipFromFloor": 2.875,
+    "targetCenters": [
+      [
+        -6.7,
+        6.025,
+        7.68144
+      ],
+      [
+        6.7,
+        6.025,
+        7.68144
+      ],
+      [
+        0.0,
+        12.0,
+        18.46346
+      ],
+      [
+        -8.0,
+        14.8,
+        20.71512
+      ],
+      [
+        8.0,
+        14.8,
+        20.71512
+      ]
+    ],
+    "pitchFromHorizontalDeg": 0,
+    "pivot": [
+      0.0,
+      9.19856,
+      3.91506
+    ]
+  },
+  "box": [
+    -18.0,
+    0.0,
+    0.0,
+    18.0,
+    30.0,
+    80.0
+  ],
+  "minimumFrameHeight": 1.0,
+  "sweep": [
+    {
+      "angle": 61,
+      "clearanceIn": 1.0013,
+      "overlapCubicInches": []
+    },
+    {
+      "angle": 62,
+      "clearanceIn": 1.00349,
+      "overlapCubicInches": []
+    },
+    {
+      "angle": 63,
+      "clearanceIn": 1.00656,
+      "overlapCubicInches": []
+    },
+    {
+      "angle": 64,
+      "clearanceIn": 1.01052,
+      "overlapCubicInches": []
+    },
+    {
+      "angle": 65,
+      "clearanceIn": 1.01537,
+      "overlapCubicInches": []
+    },
+    {
+      "angle": 66,
+      "clearanceIn": 1.02109,
+      "overlapCubicInches": []
+    },
+    {
+      "angle": 67,
+      "clearanceIn": 1.0277,
+      "overlapCubicInches": []
+    },
+    {
+      "angle": 68,
+      "clearanceIn": 1.03519,
+      "overlapCubicInches": []
+    },
+    {
+      "angle": 69,
+      "clearanceIn": 1.04356,
+      "overlapCubicInches": []
+    },
+    {
+      "angle": 70,
+      "clearanceIn": 1.0528,
+      "overlapCubicInches": []
+    },
+    {
+      "angle": 71,
+      "clearanceIn": 1.06291,
+      "overlapCubicInches": []
+    },
+    {
+      "angle": 72,
+      "clearanceIn": 1.0739,
+      "overlapCubicInches": []
+    }
+  ],
+  "boardCamera": {
+    "camera": "Board",
+    "lens": [
+      0,
+      3.5,
+      51
+    ],
+    "lookAt": [
+      0,
+      12,
+      13
+    ],
+    "minHFOV": 43.81,
+    "minVFOV": 30.66,
+    "checks": [
+      {
+        "point": "corner (-12, 0)",
+        "target": [
+          -12.0,
+          6.0,
+          2.875
+        ],
+        "axisOffsetsDeg": [
+          -14.17516,
+          9.63488
+        ],
+        "blockedBy": []
+      },
+      {
+        "point": "corner (-12, 24)",
+        "target": [
+          -12.0,
+          18.0,
+          23.65961
+        ],
+        "axisOffsetsDeg": [
+          -21.90311,
+          -15.33068
+        ],
+        "blockedBy": []
+      },
+      {
+        "point": "corner (12, 0)",
+        "target": [
+          12.0,
+          6.0,
+          2.875
+        ],
+        "axisOffsetsDeg": [
+          14.17516,
+          9.63488
+        ],
+        "blockedBy": []
+      },
+      {
+        "point": "corner (12, 24)",
+        "target": [
+          12.0,
+          18.0,
+          23.65961
+        ],
+        "axisOffsetsDeg": [
+          21.90311,
+          -15.33068
+        ],
+        "blockedBy": []
+      },
+      {
+        "point": "Lower left",
+        "target": [
+          -6.7,
+          6.025,
+          7.68144
+        ],
+        "axisOffsetsDeg": [
+          -8.89187,
+          9.27266
+        ],
+        "blockedBy": []
+      },
+      {
+        "point": "Lower right",
+        "target": [
+          6.7,
+          6.025,
+          7.68144
+        ],
+        "axisOffsetsDeg": [
+          8.89187,
+          9.27266
+        ],
+        "blockedBy": []
+      },
+      {
+        "point": "Center shelf",
+        "target": [
+          0.0,
+          12.0,
+          18.46346
+        ],
+        "axisOffsetsDeg": [
+          0.0,
+          -2.03239
+        ],
+        "blockedBy": []
+      },
+      {
+        "point": "Upper left",
+        "target": [
+          -8.0,
+          14.8,
+          20.71512
+        ],
+        "axisOffsetsDeg": [
+          -14.02732,
+          -7.85312
+        ],
+        "blockedBy": []
+      },
+      {
+        "point": "Upper right",
+        "target": [
+          8.0,
+          14.8,
+          20.71512
+        ],
+        "axisOffsetsDeg": [
+          14.02732,
+          -7.85312
+        ],
+        "blockedBy": []
+      },
+      {
+        "point": "Floor center",
+        "target": [
+          0.0,
+          2.0,
+          0.01
+        ],
+        "axisOffsetsDeg": [
+          0.0,
+          14.29362
+        ],
+        "blockedBy": []
+      }
+    ]
+  },
+  "playerCamera": {
+    "camera": "Player",
+    "lens": [
+      0,
+      0.7,
+      76
+    ],
+    "lookAt": [
+      0,
+      -174,
+      38
+    ],
+    "minHFOV": 17.98,
+    "minVFOV": 24.54,
+    "checks": [
+      {
+        "point": "Player -27 in / 0 in",
+        "target": [
+          -27.0,
+          -174.0,
+          0.0
+        ],
+        "axisOffsetsDeg": [
+          -8.22187,
+          -11.23898
+        ],
+        "blockedBy": []
+      },
+      {
+        "point": "Player 27 in / 0 in",
+        "target": [
+          27.0,
+          -174.0,
+          0.0
+        ],
+        "axisOffsetsDeg": [
+          8.22187,
+          -11.23898
+        ],
+        "blockedBy": []
+      },
+      {
+        "point": "Player -27 in / 76 in",
+        "target": [
+          -27.0,
+          -174.0,
+          76.0
+        ],
+        "axisOffsetsDeg": [
+          -8.98771,
+          12.27158
+        ],
+        "blockedBy": []
+      },
+      {
+        "point": "Player 27 in / 76 in",
+        "target": [
+          27.0,
+          -174.0,
+          76.0
+        ],
+        "axisOffsetsDeg": [
+          8.98771,
+          12.27158
+        ],
+        "blockedBy": []
+      }
+    ]
+  },
+  "STEP": {
+    "mmBounds": [
+      -457.2,
+      -0.0,
+      0.0,
+      457.2,
+      762.0,
+      2032.0
+    ],
+    "solids": 91,
+    "valid": true
+  }
+}

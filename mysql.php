@@ -142,6 +142,37 @@ final class CourtStore {
         $counts['archived']=(int)$this->scalar('SELECT COUNT(*) FROM fourbag16_players WHERE archived=1');
         return $counts;
     }
+    // Deliberately omit calibration samples, body measurements, passwords and
+    // the receipt ledger. These reads are used only after the admin gate.
+    public function deskRoster23():Generator {
+        $query=$this->query("SELECT owner_id,player_id,display_name,throwing_hand,archived,stats
+                             FROM fourbag16_players ORDER BY position_id,player_id");
+        while($r=$query->fetch()){
+            yield [$r['owner_id'],['id'=>$r['player_id'],'name'=>$r['display_name'],
+                'hand'=>$r['throwing_hand'],'archived'=>(bool)$r['archived'],'stats'=>self::dec($r['stats'])]];
+        }
+    }
+    public function deskResults23(object $p,int $limit,int $offset):array {
+        $where=['r.detail IS NOT NULL'];
+        $args=[];
+        foreach(['account'=>'p.owner_id','player'=>'r.player_id','filter'=>'r.game_mode'] as $key=>$column){
+            if($p->$key!==''){$where[]=$column.'=?';$args[]=$p->$key;}
+        }
+        if($p->query!==''){
+            $where[]="LOCATE(LOWER(?),LOWER(CONCAT(a.username,' ',p.display_name)))>0";
+            $args[]=$p->query;
+        }
+        $from=' FROM fourbag16_results r JOIN fourbag16_players p ON p.player_id=r.player_id
+                JOIN fourbag16_accounts a ON a.account_id=p.owner_id WHERE '.implode(' AND ',$where);
+        $n=(int)$this->scalar('SELECT COUNT(*)'.$from,$args);
+        $rows=[];
+        foreach($this->rows('SELECT r.player_id, r.detail'.$from.
+            ' ORDER BY r.played_at DESC,r.receipt DESC LIMIT '.$limit.' OFFSET '.$offset,$args) as $r){
+            $rows[]=[$r['player_id'],self::dec($r['detail'])];
+        }
+        return [$n,$rows];
+    }
+
     public function adminCounts():array {
         $counts=[];
         foreach($this->rows("SELECT owner_id,SUM(archived=0) AS n FROM fourbag16_players GROUP BY owner_id") as $r)

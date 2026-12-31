@@ -1,75 +1,74 @@
-name: Verify Fourbag R22.2 on the R22 branch
+name: Verify Fourbag R23 on the R22 branch
 on:
   push:
     branches: [development/r22]
-    paths: ['.github/court.patch']
+    paths: ['.github/court.patch', '.github/workflows/fourbag-r22.yml']
 permissions:
   contents: write
 jobs:
   verify:
-    if: github.repository == 'davemt74-lang/fbag27' && startsWith(github.event.head_commit.message, 'Stage Fourbag R22.2 ')
+    if: github.repository == 'davemt74-lang/fbag27' && startsWith(github.event.head_commit.message, 'Stage Fourbag R23 ')
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          fetch-depth: 2
-      - name: Verify the court and eight companion files
+          fetch-depth: 0
+      - name: Check the R22.2 baseline and verify all eleven new files
         run: |
           set -euo pipefail
-          git apply --include=index.html .github/court.patch
+          old=46937abec60b6c1aec363af792162e149591b1c2
+          test "$(git rev-parse R22.2^{commit})" = "$old"
+          git diff --quiet "$old" -- index.html
+          git apply .github/court.patch
           sha256sum --check <<'CHECK'
-          1c33d8c035f0272b43aaa122111133e493dbc4da5dbab4b02ad402fc6990d0b4  install.php
-          eef891a3dd65889224571c6081daab84c65b43d1b6aaa0baef73656d68f0e096  index.html
-          2f8b5cf47ea02dd9dc821183dbaad65ded516e304bcf710a5a82c9141c51039a  phone.html
-          699525f59ed36c4a3f1c45d4f8bd7ad4c1b0fb963adecc1bdd3ff41045d965b2  accounts.php
-          67a41528fcbaea3820fd79ea73692e8fbe4ab03ca38bcf6fc1ee30cb597ec6e9  mysql.php
-          8d2d6caebca3fb3d167dffb047e9cf108d288854c433516bc8e73bb7d42b1af3  phone.php
-          f77d4a1956ad5dedca49bfe0dfbeb820aeb82eaaaa0397151246ab941644d02e  live.php
+          b4790b399043a0013929d0b51c8264d01b9c3ba9b91bfc1056402375332fa509  Start-Here.txt
+          270b454bdde7beffd26184a5d8f18a9020f1c1772cc4228ef33d1086b7a35363  accounts.php
+          fbb7dd1e0b53c26765eba57f8d94dc7d27b283b99684933a4cbf0f8bd6c56587  admin.html
           701c4915ded6d05d0285aa8e9b9645f0078e82b23803376c2297960eb4c5fbf0  bag-art.php
-          bc67be33210f009dcef7f2bc1c5096a4e7a54d8afa36bd79edc152bb3ba64676  Start-Here.txt
+          34ceca34a60cbea53bb5de4f9e7203144b22232db1cfe83dac8abf2800634f23  cabinet.html
+          8b608192514ffc7963f18096c53195fd770c4c701d90465dc24d81b6aee0e70d  index.html
+          b23f27095f2129e19b1410a418023af1d8a2ef734e9c48972d335c22c5266b85  install.php
+          f77d4a1956ad5dedca49bfe0dfbeb820aeb82eaaaa0397151246ab941644d02e  live.php
+          e3b184ff095a3207b2aebf3a224dd2693e94ba67c54b8cd720895be07e7043bb  mysql.php
+          67f28b1b50f44ef39dca8174737e5ad82c22236a139ff8906f59db8f8d6dbcb0  phone.html
+          8d2d6caebca3fb3d167dffb047e9cf108d288854c433516bc8e73bb7d42b1af3  phone.php
           CHECK
-          for file in *.php; do php -l "$file"; done
-      - name: Compare with the R22.1 installer
+          baseline=$(mktemp -d)
+          git show "$old:index.html" > "$baseline/index.html"
+          bash tests/verify23.sh "$baseline"
+      - name: Check dashboard queries with native MySQL in a disposable runner database
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD^)" = 6576ab31be4cf5e8f1503502202065d283414eff
-          baseline=$(mktemp -d)
-          git show HEAD^:index.html > "$baseline/index.html"
-          node tests/alignment221.js index.html phone.html "$baseline/index.html"
-          node tests/visual222.js . "$baseline"
-          node tests/stats222.js .
-          php tests/stats222.php .
-          node tests/cal222.js .
-          node tests/cam222.js .
-          bash tests/check.sh "$baseline"
-      - name: Record the verified R22.2 court on the development branch
+          sudo systemctl start mysql.service
+          FB_TEST_DB_HOST=127.0.0.1 FB_TEST_DB_PORT=3306 FB_TEST_DB_USER=root FB_TEST_DB_PASSWORD=root FB_TEST_DB_SCHEMA=fourbag_test_r23 php tests/native23.php .
+      - name: Verify website installer and engineering kit
+        run: |
+          set -euo pipefail
+          python3 .github/package23.py
+          sha256sum --check <<'CHECK'
+          12bda65e204a62a9492a9a2fde9723c27f622b160d44c54a3b0736c6f5115cd8  Fourbag-R23-Engineering.zip
+          a55cfa0b2528269b93eb2fc71a164dc1983d903c4b243202a109310c033ebea4  Fourbag-R23-Full-Install.zip
+          CHECK
+      - name: Commit verified R23 court and cabinet on development branch
         run: |
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add index.html
+          git add index.html cabinet.html
           git rm .github/court.patch
-          git commit -m 'Verify Fourbag R22.2 against all nine installer files'
+          git commit -m 'Fourbag R23 with R22.3 gameplay, admin dashboard and single-unit prototype'
           git push origin HEAD:refs/heads/development/r22
 
-      - name: Package, verify and publish R22.2 for testing
+      - name: Publish prerelease and download both files for comparison
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          file=Fourbag-R22.2-Full-Install.zip
-          python3 - <<'PY'
-          from pathlib import Path
-          from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
-          files = ['install.php', 'index.html', 'phone.html', 'accounts.php', 'mysql.php', 'phone.php', 'live.php', 'bag-art.php', 'Start-Here.txt']
-          with ZipFile('Fourbag-R22.2-Full-Install.zip','x') as z:
-              for name in files:
-                  info = ZipInfo(name, (2026,12,30,23,30,0))
-                  info.external_attr = 0o100644 << 16
-                  z.writestr(info, Path(name).read_bytes(), compress_type=ZIP_DEFLATED, compresslevel=6)
-          PY
-          echo "0f1d27100915a74a3554400d5d2366c29eb4a8a5a08676a3680d6ce70e536b68  $file" | sha256sum --check
-          gh release create R22.2 "$file" --repo "$GITHUB_REPOSITORY" --target "$(git rev-parse HEAD)" --prerelease --title 'Fourbag R22.2 — Phone stats, full swing and camera replay' --notes-file tests/R22.2.md
-          gh release download R22.2 -R "$GITHUB_REPOSITORY" -p "$file" -D "$RUNNER_TEMP/verify"
+          file=Fourbag-R23-Full-Install.zip
+          kit=Fourbag-R23-Engineering.zip
+          gh release create R23 "$file" "$kit" --repo "$GITHUB_REPOSITORY" --target "$(git rev-parse HEAD)" --prerelease --title 'Fourbag R23 — R22.3 gameplay, admin and game unit CAD' --notes-file tests/R23.md
+          gh release download R23 -R "$GITHUB_REPOSITORY" -p "$file" -p "$kit" -D "$RUNNER_TEMP/verify"
           cmp "$file" "$RUNNER_TEMP/verify/$file"
+          cmp "$kit" "$RUNNER_TEMP/verify/$kit"
+          echo "PASS both public R23 downloads match the tested archives"

@@ -1,0 +1,11 @@
+Test,Method,Result to record,Pi 5,Alternate PC,Action
+Assembly,Mock up housing and measure all vendor parts,Fit and measured clearances,,,
+Shelf comparison,Use same bags on both prototypes at 60 degrees,Rest and slide counts on each shelf by geometry,,,
+Optics,Check five shelves and four player limits with lights and shield installed,Occlusions and distortion by camera,,,
+Cold boot,Power on after clean shutdown and sign into game desktop,Time to playable court and correct inputs,,,
+Combined load,Use 2 streams with phone and spectator activity over 30 minutes,Frame rate and longest stall during play,,,
+Thermals,Compare report before and after under closed housing,Temperature and flags plus power measurements,,,
+Scoring,Manually record observed results for all targets and misses,Tracked vs observed and corrections needed,,,
+Controller,Pair both hands and take turns in Throw Lab,Timing and confirmed feedback with pulse enabled and disabled,,,
+Signal loss,Stop and restore one camera between turns,Correct source and map recovery plus no false throw,,,
+Exit,Cleanly close browser and shut down OS,No unintended relaunch or lost scores,,,
