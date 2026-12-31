@@ -1,8 +1,14 @@
-# Fourbag R23
+# Fourbag R23.1
+
+[Full installer](https://github.com/davemt74-lang/fbag27/releases/download/R23.1/Fourbag-R23.1-Full-Install.zip) · [Admin guide](tests/R23.1.md) · [Parts catalog](engineering/builder/catalog.json) · [Wiring](engineering/builder/wiring.svg) · [Cut plan](engineering/builder/cuts.svg)
+
+Use **Admin → Game Builder** to configure a single prototype and save private estimates. See the [cabinet stock plan](engineering/builder/mech.md) and [camera and touch comparison](engineering/builder/optic.md). The R23.1 wiring plan supersedes the older R23 connection example. The R23 engineering kit below contains the mechanical STEP models and Linux launcher. R23 gameplay and throwing physics remain unchanged.
+
+## R23 game and engineering kit
 
 Fourbag is a 3D beanbag game for one to four players. Play 10 Frame, 35 High or Astro, practice with a phone in Throw Lab, or share a live spectator view of a physical board.
 
-[Full installer](https://github.com/davemt74-lang/fbag27/releases/download/R23/Fourbag-R23-Full-Install.zip) · [Engineering kit](https://github.com/davemt74-lang/fbag27/releases/download/R23/Fourbag-R23-Engineering.zip) · [Release notes](tests/R23.md) · [Installation guide](Start-Here.txt)
+[R23 game installer](https://github.com/davemt74-lang/fbag27/releases/download/R23/Fourbag-R23-Full-Install.zip) · [Engineering kit](https://github.com/davemt74-lang/fbag27/releases/download/R23/Fourbag-R23-Engineering.zip) · [Release notes](tests/R23.md) · [Installation guide](Start-Here.txt)
 
 R23 is a prerelease on `development/r22`. It combines [R22.3 gameplay](engineering/Gameplay-guide.md) with [single-unit CAD and electronics](engineering/README.md). The default game still uses the established throw model, scoring and Easy throws option. Use **Admin** on the home screen after admin sign-in. For the physical unit start at `index.html?v=23&unit=r23`. View the design at `cabinet.html`. The mechanical and computer packages are for bench qualification.
 

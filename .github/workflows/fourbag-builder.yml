@@ -1,0 +1,61 @@
+name: Verify Fourbag Game Builder
+on:
+  push:
+    branches: [development/r22]
+    paths: ['.github/workflows/fourbag-builder.yml','tests/builder231.js','admin.html','accounts.php','cabinet.html']
+permissions:
+  contents: write
+jobs:
+  builder:
+    if: github.repository == 'davemt74-lang/fbag27' && startsWith(github.event.head_commit.message, 'Fourbag R23.1 ')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Verify eleven files and unchanged R23 gameplay
+        run: |
+          set -euo pipefail
+          old=1f71da708e240f8e395da4f167dedd9247d7c312
+          git diff --exit-code "$old" -- index.html phone.html phone.php mysql.php live.php bag-art.php
+          sha256sum --check <<'CHECK'
+          d8137a92944981d90cd1a4c63def6fef40f23ff65d559ce580ae7dd0f3776f19  Start-Here.txt
+          7a7e15bc9cc6624c098029272ca656424edb9a58c5c622c86e829c73eb2d3e8b  accounts.php
+          2b2ce2119a5b88dfcabf4c2331c962f9d1c3b46963a92461d4d50d7be0fb3871  admin.html
+          701c4915ded6d05d0285aa8e9b9645f0078e82b23803376c2297960eb4c5fbf0  bag-art.php
+          142ab0c2573ce0c218b9171519e112c157f1d63ef6f83a581efd519b11ed6d16  cabinet.html
+          8b608192514ffc7963f18096c53195fd770c4c701d90465dc24d81b6aee0e70d  index.html
+          02d5a6b3fc22327edca2fdef54979b066e29ba846cf6384bdb4cfb0e1c0da26e  install.php
+          f77d4a1956ad5dedca49bfe0dfbeb820aeb82eaaaa0397151246ab941644d02e  live.php
+          e3b184ff095a3207b2aebf3a224dd2693e94ba67c54b8cd720895be07e7043bb  mysql.php
+          67f28b1b50f44ef39dca8174737e5ad82c22236a139ff8906f59db8f8d6dbcb0  phone.html
+          8d2d6caebca3fb3d167dffb047e9cf108d288854c433516bc8e73bb7d42b1af3  phone.php
+          CHECK
+          node tests/builder231.js .
+          python3 tests/builder_api.py .
+          baseline=$(mktemp -d)
+          git show 46937abec60b6c1aec363af792162e149591b1c2:index.html > "$baseline/index.html"
+          bash tests/verify23.sh "$baseline"
+      - name: Verify native MySQL dashboard queries in a disposable database
+        run: |
+          set -euo pipefail
+          sudo systemctl start mysql.service
+          FB_TEST_DB_HOST=127.0.0.1 FB_TEST_DB_PORT=3306 FB_TEST_DB_USER=root FB_TEST_DB_PASSWORD=root FB_TEST_DB_SCHEMA=fourbag_test_r23 php tests/native23.php .
+      - name: Package verified full installer
+        run: |
+          set -euo pipefail
+          python3 .github/package231.py
+          sha256sum --check <<'CHECK'
+          fb0ab987c15b2d3026224cfd0e1064d9f9a98a121e963ff916bd9600790826d4  Fourbag-R23.1-Full-Install.zip
+          CHECK
+      - name: Publish R23.1 development prerelease and compare the public ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          file=Fourbag-R23.1-Full-Install.zip
+          gh release create R23.1 "$file" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title 'Fourbag R23.1 — Game Builder, CAD and unit estimates' --notes-file tests/R23.1.md
+          gh release download R23.1 -R "$GITHUB_REPOSITORY" -p "$file" -D "$RUNNER_TEMP/verify"
+          cmp "$file" "$RUNNER_TEMP/verify/$file"
+          echo 'PASS R23.1 public installer matches verified bytes'

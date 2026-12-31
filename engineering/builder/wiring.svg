@@ -1,0 +1,244 @@
+<svg width="1920" height="1410" viewBox="0 0 1920 1410" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="plan-title plan-desc"><title id="plan-title">Fourbag R23.1 game unit wiring</title><desc id="plan-desc">One host connects to the LAN, display, board camera and powered hub. The hub connects the player camera, touchscreen and USB audio. Power adapters P1 through P5 stay outside. Intended for prototype routing only.</desc>
+<defs><style>text{font-family:"DejaVu Sans",Arial,sans-serif}.cap{letter-spacing:2px}.em{letter-spacing:-.5px}</style></defs>
+<rect x="0" y="0" width="1920" height="1410" rx="0" fill="#0c161d" stroke="none" stroke-width="1.7"/>
+<rect x="0" y="0" width="1920" height="121" rx="0" fill="#101f28" stroke="none" stroke-width="1.7"/>
+<path d="M52 82 l20 -43 h10 l-20 43 Z" fill="#ffbf45"/>
+<path d="M68 82 l20 -43 h10 l-20 43 Z" fill="#ffbf45"/>
+<path d="M84 82 l20 -43 h10 l-20 43 Z" fill="#ffbf45"/>
+<path d="M100 82 l20 -43 h10 l-20 43 Z" fill="#ffbf45"/>
+<text x="157" y="60" fill="#eef5f7" font-size="35" font-weight="700" text-anchor="start" class="em">FOURBAG</text>
+<text x="158" y="91" fill="#62e5d2" font-size="15" font-weight="700" text-anchor="start" class="cap">R23.1    /    GAME UNIT</text>
+<path d="M410 29 V91" stroke="#2a414d" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="449" y="61" fill="#eef5f7" font-size="33" font-weight="700" text-anchor="start" class="em">Wiring &amp; interfaces</text>
+<text x="450" y="91" fill="#b3c5cc" font-size="18" font-weight="400" text-anchor="start" class="">One computer  /  Two cameras  /  Five external supplies</text>
+<path d="M1125 36 h59" stroke="#62e5d2" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1201" y="42" fill="#eef5f7" font-size="18" font-weight="500" text-anchor="start" class="">USB and network</text>
+<path d="M1510 36 h59" stroke="#7fb2ff" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1586" y="42" fill="#eef5f7" font-size="18" font-weight="500" text-anchor="start" class="">HDMI video</text>
+<path d="M1125 79 h59" stroke="#d7b2ff" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1201" y="85" fill="#eef5f7" font-size="18" font-weight="500" text-anchor="start" class="">Analog and speaker audio</text>
+<path d="M1510 79 h59" stroke="#ffbf45" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="11 9"/>
+<text x="1586" y="85" fill="#eef5f7" font-size="18" font-weight="500" text-anchor="start" class="">Dedicated DC feed</text>
+<path d="M0 121 H1920" stroke="#2a414d" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="50" y="168" fill="#8ba7b6" font-size="15" font-weight="700" text-anchor="start" class="cap">01   /   EXTERNAL INPUTS</text>
+<text x="535" y="168" fill="#8ba7b6" font-size="15" font-weight="700" text-anchor="start" class="cap">02   /   SERVICE TRAY</text>
+<text x="1110" y="168" fill="#8ba7b6" font-size="15" font-weight="700" text-anchor="start" class="cap">03   /   DISPLAY AND SENSORS</text>
+<text x="1870" y="168" fill="#8ba7b6" font-size="15" font-weight="700" text-anchor="end" class="cap">PROTOTYPE   •   SINGLE UNIT</text>
+<rect x="50" y="198" width="345" height="124" rx="15" fill="#14222b" stroke="#2a414d" stroke-width="1.7"/>
+<text x="72" y="227" fill="#62e5d2" font-size="15" font-weight="700" text-anchor="start" class="cap">W01   /   EXISTING LAN</text>
+<text x="72" y="262" fill="#eef5f7" font-size="24" font-weight="700" text-anchor="start" class="em">Wired network</text>
+<text x="72" y="292" fill="#b3c5cc" font-size="18" font-weight="400" text-anchor="start" class="">Cat 6 patch cable  ·  15 ft</text>
+<rect x="50" y="350" width="345" height="180" rx="15" fill="#272620" stroke="#64532e" stroke-width="1.7"/>
+<text x="72" y="379" fill="#ffbf45" font-size="15" font-weight="700" text-anchor="start" class="cap">PC1   /   PI1</text>
+<text x="72" y="414" fill="#eef5f7" font-size="24" font-weight="700" text-anchor="start" class="em">Host adapter</text>
+<text x="72" y="444" fill="#b3c5cc" font-size="18" font-weight="400" text-anchor="start" class="">Mini PC   12 V / 3 A</text>
+<text x="72" y="470" fill="#b3c5cc" font-size="18" font-weight="400" text-anchor="start" class="">Pi 5   27 W USB-C supply</text>
+<text x="72" y="496" fill="#b3c5cc" font-size="18" font-weight="400" text-anchor="start" class="">Use one matched adapter.</text>
+<rect x="535" y="198" width="395" height="332" rx="15" fill="#182d36" stroke="#337672" stroke-width="1.7"/>
+<text x="557" y="230" fill="#62e5d2" font-size="15" font-weight="700" text-anchor="start" class="cap">E02   /   CHOOSE ONE HOST</text>
+<text x="557" y="273" fill="#eef5f7" font-size="26" font-weight="700" text-anchor="start" class="em">GMKtec G3 Plus</text>
+<text x="557" y="305" fill="#b3c5cc" font-size="19" font-weight="400" text-anchor="start" class="">N150  ·  16 GB  ·  512 GB NVMe</text>
+<text x="557" y="335" fill="#b3c5cc" font-size="18" font-weight="400" text-anchor="start" class="">Native HDMI  /  wired LAN</text>
+<path d="M558 360 H908" stroke="#325361" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="557" y="389" fill="#62e5d2" font-size="15" font-weight="700" text-anchor="start" class="cap">ALTERNATIVE</text>
+<text x="557" y="426" fill="#eef5f7" font-size="26" font-weight="700" text-anchor="start" class="em">Raspberry Pi 5</text>
+<text x="557" y="459" fill="#b3c5cc" font-size="19" font-weight="400" text-anchor="start" class="">8 GB  ·  64 GB microSD</text>
+<text x="557" y="491" fill="#b3c5cc" font-size="18" font-weight="400" text-anchor="start" class="">Micro-HDMI  /  Active Cooler</text>
+<path d="M395 260 H535" stroke="#62e5d2" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="395" cy="260" r="5.6" fill="#62e5d2" stroke="#0c161d" stroke-width="2"/>
+<circle cx="535" cy="260" r="5.6" fill="#62e5d2" stroke="#0c161d" stroke-width="2"/>
+<rect x="435.5" y="244" width="59" height="32" rx="7" fill="#0c161d" stroke="#62e5d2" stroke-width="1.7"/>
+<text x="465.0" y="266" fill="#62e5d2" font-size="17" font-weight="700" text-anchor="middle" class="">J1</text>
+<text x="465.0" y="301" fill="#b3c5cc" font-size="16" font-weight="500" text-anchor="middle" class="">Ethernet</text>
+<path d="M395 439 H535" stroke="#ffbf45" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="11 9"/>
+<circle cx="395" cy="439" r="5.6" fill="#ffbf45" stroke="#0c161d" stroke-width="2"/>
+<circle cx="535" cy="439" r="5.6" fill="#ffbf45" stroke="#0c161d" stroke-width="2"/>
+<rect x="435.5" y="423" width="59" height="32" rx="7" fill="#0c161d" stroke="#ffbf45" stroke-width="1.7"/>
+<text x="465.0" y="445" fill="#ffbf45" font-size="17" font-weight="700" text-anchor="middle" class="">P1</text>
+<text x="465.0" y="480" fill="#b3c5cc" font-size="16" font-weight="500" text-anchor="middle" class="">Host</text>
+<rect x="1110" y="198" width="389" height="124" rx="15" fill="#14222b" stroke="#2a414d" stroke-width="1.7"/>
+<text x="1132" y="227" fill="#7fb2ff" font-size="15" font-weight="700" text-anchor="start" class="cap">D02   /   D03   /   D04</text>
+<text x="1132" y="262" fill="#eef5f7" font-size="24" font-weight="700" text-anchor="start" class="em">LG 24U411A-B</text>
+<text x="1132" y="292" fill="#b3c5cc" font-size="18" font-weight="400" text-anchor="start" class="">23.8 in  ·  1080p  ·  VESA 100</text>
+<rect x="1609" y="198" width="261" height="124" rx="15" fill="#272620" stroke="#64532e" stroke-width="1.7"/>
+<text x="1631" y="227" fill="#ffbf45" font-size="15" font-weight="700" text-anchor="start" class="cap">LCD   /   PCAP</text>
+<text x="1631" y="262" fill="#eef5f7" font-size="21" font-weight="700" text-anchor="start" class="em">Display supply</text>
+<text x="1631" y="292" fill="#b3c5cc" font-size="17" font-weight="400" text-anchor="start" class="">Use panel adapter.</text>
+<path d="M930 260 H1110" stroke="#7fb2ff" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="930" cy="260" r="5.6" fill="#7fb2ff" stroke="#0c161d" stroke-width="2"/>
+<circle cx="1110" cy="260" r="5.6" fill="#7fb2ff" stroke="#0c161d" stroke-width="2"/>
+<rect x="990.5" y="244" width="59" height="32" rx="7" fill="#0c161d" stroke="#7fb2ff" stroke-width="1.7"/>
+<text x="1020.0" y="266" fill="#7fb2ff" font-size="17" font-weight="700" text-anchor="middle" class="">J2</text>
+<text x="1020.0" y="301" fill="#b3c5cc" font-size="16" font-weight="500" text-anchor="middle" class="">HDMI</text>
+<path d="M1499 260 H1609" stroke="#ffbf45" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="11 9"/>
+<circle cx="1499" cy="260" r="5.6" fill="#ffbf45" stroke="#0c161d" stroke-width="2"/>
+<circle cx="1609" cy="260" r="5.6" fill="#ffbf45" stroke="#0c161d" stroke-width="2"/>
+<rect x="1524.5" y="244" width="59" height="32" rx="7" fill="#0c161d" stroke="#ffbf45" stroke-width="1.7"/>
+<text x="1554.0" y="266" fill="#ffbf45" font-size="17" font-weight="700" text-anchor="middle" class="">P3</text>
+<text x="1554.0" y="301" fill="#b3c5cc" font-size="16" font-weight="500" text-anchor="middle" class="">Display</text>
+<rect x="1110" y="350" width="389" height="180" rx="15" fill="#14222b" stroke="#2a414d" stroke-width="1.7"/>
+<text x="1132" y="379" fill="#62e5d2" font-size="15" font-weight="700" text-anchor="start" class="cap">V01   /   V02   /   BOARD</text>
+<text x="1132" y="414" fill="#eef5f7" font-size="24" font-weight="700" text-anchor="start" class="em">Arducam B0468</text>
+<text x="1132" y="444" fill="#b3c5cc" font-size="18" font-weight="400" text-anchor="start" class="">Direct to a second host port.</text>
+<text x="1132" y="470" fill="#b3c5cc" font-size="18" font-weight="400" text-anchor="start" class="">Focus across all five shelves.</text>
+<text x="1132" y="496" fill="#b3c5cc" font-size="18" font-weight="400" text-anchor="start" class="">Check the empty board map.</text>
+<path d="M930 439 H1110" stroke="#62e5d2" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="930" cy="439" r="5.6" fill="#62e5d2" stroke="#0c161d" stroke-width="2"/>
+<circle cx="1110" cy="439" r="5.6" fill="#62e5d2" stroke="#0c161d" stroke-width="2"/>
+<rect x="990.5" y="423" width="59" height="32" rx="7" fill="#0c161d" stroke="#62e5d2" stroke-width="1.7"/>
+<text x="1020.0" y="445" fill="#62e5d2" font-size="17" font-weight="700" text-anchor="middle" class="">J4</text>
+<text x="1020.0" y="480" fill="#b3c5cc" font-size="16" font-weight="500" text-anchor="middle" class="">USB direct</text>
+<rect x="50" y="623" width="345" height="149" rx="15" fill="#272620" stroke="#64532e" stroke-width="1.7"/>
+<text x="72" y="652" fill="#ffbf45" font-size="15" font-weight="700" text-anchor="start" class="cap">HUB   /   SUPPLIED ADAPTER</text>
+<text x="72" y="687" fill="#eef5f7" font-size="24" font-weight="700" text-anchor="start" class="em">Hub supply</text>
+<text x="72" y="717" fill="#b3c5cc" font-size="18" font-weight="400" text-anchor="start" class="">Sabrent 5 V / 2.5 A</text>
+<text x="72" y="743" fill="#b3c5cc" font-size="18" font-weight="400" text-anchor="start" class="">Check total and port loads.</text>
+<rect x="50" y="802" width="345" height="151" rx="15" fill="#272620" stroke="#64532e" stroke-width="1.7"/>
+<text x="72" y="831" fill="#ffbf45" font-size="15" font-weight="700" text-anchor="start" class="cap">FSUP   /   FAN ONLY</text>
+<text x="72" y="866" fill="#eef5f7" font-size="23" font-weight="700" text-anchor="start" class="em">Turbo Fan adapter</text>
+<text x="72" y="896" fill="#b3c5cc" font-size="18" font-weight="400" text-anchor="start" class="">AC Infinity external supply</text>
+<text x="72" y="922" fill="#b3c5cc" font-size="18" font-weight="400" text-anchor="start" class="">Keep off the USB data hub.</text>
+<rect x="50" y="1071" width="345" height="184" rx="15" fill="#14222b" stroke="#2a414d" stroke-width="1.7"/>
+<text x="72" y="1100" fill="#8ba7b6" font-size="15" font-weight="700" text-anchor="start" class="cap">E05   /   C11   /   EXHAUST</text>
+<text x="72" y="1135" fill="#eef5f7" font-size="24" font-weight="700" text-anchor="start" class="em">MULTIFAN S1</text>
+<text x="72" y="1165" fill="#b3c5cc" font-size="18" font-weight="400" text-anchor="start" class="">AC Infinity 80 mm fan</text>
+<text x="72" y="1191" fill="#b3c5cc" font-size="18" font-weight="400" text-anchor="start" class="">Verify airflow and clearance</text>
+<text x="72" y="1217" fill="#b3c5cc" font-size="18" font-weight="400" text-anchor="start" class="">with the rear hatch closed.</text>
+<path d="M222 953 V1071" stroke="#ffbf45" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="11 9"/>
+<circle cx="222" cy="953" r="5.6" fill="#ffbf45" stroke="#0c161d" stroke-width="2"/>
+<circle cx="222" cy="1071" r="5.6" fill="#ffbf45" stroke="#0c161d" stroke-width="2"/>
+<rect x="192.5" y="996.0" width="59" height="32" rx="7" fill="#0c161d" stroke="#ffbf45" stroke-width="1.7"/>
+<text x="222" y="1018.0" fill="#ffbf45" font-size="17" font-weight="700" text-anchor="middle" class="">P5</text>
+<text x="265" y="1018.0" fill="#b3c5cc" font-size="16" font-weight="500" text-anchor="start" class="">Fan</text>
+<rect x="535" y="623" width="395" height="410" rx="15" fill="#182d36" stroke="#337672" stroke-width="1.7"/>
+<text x="557" y="656" fill="#62e5d2" font-size="15" font-weight="700" text-anchor="start" class="cap">E03   /   POWERED USB 3</text>
+<text x="557" y="698" fill="#eef5f7" font-size="26" font-weight="700" text-anchor="start" class="em">Sabrent HB-UMP3</text>
+<text x="557" y="728" fill="#b3c5cc" font-size="17" font-weight="400" text-anchor="start" class="">Check port switches after reboot.</text>
+<path d="M558 751 H908" stroke="#325361" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="558" y="772" width="51" height="29" rx="5" fill="#12212a" stroke="#39535c" stroke-width="1.7"/>
+<text x="583.5" y="793" fill="#b3c5cc" font-size="16" font-weight="700" text-anchor="middle" class="">01</text>
+<text x="628" y="793" fill="#eef5f7" font-size="18" font-weight="500" text-anchor="start" class="">Player camera</text>
+<text x="903" y="793" fill="#62e5d2" font-size="16" font-weight="700" text-anchor="end" class="">J5</text>
+<rect x="558" y="837" width="51" height="29" rx="5" fill="#12212a" stroke="#39535c" stroke-width="1.7"/>
+<text x="583.5" y="858" fill="#b3c5cc" font-size="16" font-weight="700" text-anchor="middle" class="">02</text>
+<text x="628" y="858" fill="#eef5f7" font-size="18" font-weight="500" text-anchor="start" class="">Touch controller</text>
+<text x="903" y="858" fill="#62e5d2" font-size="16" font-weight="700" text-anchor="end" class="">J6</text>
+<rect x="558" y="902" width="51" height="29" rx="5" fill="#12212a" stroke="#39535c" stroke-width="1.7"/>
+<text x="583.5" y="923" fill="#b3c5cc" font-size="16" font-weight="700" text-anchor="middle" class="">03</text>
+<text x="628" y="923" fill="#eef5f7" font-size="18" font-weight="500" text-anchor="start" class="">USB audio</text>
+<text x="903" y="923" fill="#62e5d2" font-size="16" font-weight="700" text-anchor="end" class="">J7</text>
+<rect x="558" y="967" width="51" height="29" rx="5" fill="#12212a" stroke="#39535c" stroke-width="1.7"/>
+<text x="583.5" y="988" fill="#b3c5cc" font-size="16" font-weight="700" text-anchor="middle" class="">04</text>
+<text x="628" y="988" fill="#eef5f7" font-size="18" font-weight="500" text-anchor="start" class="">Spare for service</text>
+<text x="903" y="988" fill="#8ba7b6" font-size="16" font-weight="700" text-anchor="end" class="">—</text>
+<path d="M395 697 H535" stroke="#ffbf45" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="11 9"/>
+<circle cx="395" cy="697" r="5.6" fill="#ffbf45" stroke="#0c161d" stroke-width="2"/>
+<circle cx="535" cy="697" r="5.6" fill="#ffbf45" stroke="#0c161d" stroke-width="2"/>
+<rect x="435.5" y="681" width="59" height="32" rx="7" fill="#0c161d" stroke="#ffbf45" stroke-width="1.7"/>
+<text x="465.0" y="703" fill="#ffbf45" font-size="17" font-weight="700" text-anchor="middle" class="">P2</text>
+<text x="465.0" y="738" fill="#b3c5cc" font-size="16" font-weight="500" text-anchor="middle" class="">Hub</text>
+<path d="M733 530 V623" stroke="#62e5d2" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="733" cy="530" r="5.6" fill="#62e5d2" stroke="#0c161d" stroke-width="2"/>
+<circle cx="733" cy="623" r="5.6" fill="#62e5d2" stroke="#0c161d" stroke-width="2"/>
+<rect x="703.5" y="560.5" width="59" height="32" rx="7" fill="#0c161d" stroke="#62e5d2" stroke-width="1.7"/>
+<text x="733" y="582.5" fill="#62e5d2" font-size="17" font-weight="700" text-anchor="middle" class="">J3</text>
+<text x="776" y="582.5" fill="#b3c5cc" font-size="16" font-weight="500" text-anchor="start" class="">USB upstream</text>
+<rect x="1110" y="623" width="389" height="139" rx="15" fill="#14222b" stroke="#2a414d" stroke-width="1.7"/>
+<text x="1132" y="652" fill="#62e5d2" font-size="15" font-weight="700" text-anchor="start" class="cap">V03   /   V04   /   PLAYER</text>
+<text x="1132" y="687" fill="#eef5f7" font-size="24" font-weight="700" text-anchor="start" class="em">Arducam B0468</text>
+<text x="1132" y="717" fill="#b3c5cc" font-size="18" font-weight="400" text-anchor="start" class="">Outward view  ·  focus at 15 ft</text>
+<text x="1132" y="743" fill="#b3c5cc" font-size="18" font-weight="400" text-anchor="start" class="">Confirm both throwing hands.</text>
+<rect x="1110" y="781" width="389" height="116" rx="15" fill="#14222b" stroke="#2a414d" stroke-width="1.7"/>
+<text x="1132" y="810" fill="#62e5d2" font-size="15" font-weight="700" text-anchor="start" class="cap">D01   /   D07   /   TOUCH</text>
+<text x="1132" y="845" fill="#eef5f7" font-size="24" font-weight="700" text-anchor="start" class="em">Chengying 24 in IR</text>
+<text x="1132" y="875" fill="#b3c5cc" font-size="18" font-weight="400" text-anchor="start" class="">Fit on player side of shield.</text>
+<rect x="1110" y="916" width="389" height="117" rx="15" fill="#14222b" stroke="#2a414d" stroke-width="1.7"/>
+<text x="1132" y="945" fill="#62e5d2" font-size="15" font-weight="700" text-anchor="start" class="cap">E04   /   USB AUDIO</text>
+<text x="1132" y="980" fill="#eef5f7" font-size="24" font-weight="700" text-anchor="start" class="em">Adafruit 1475</text>
+<text x="1132" y="1010" fill="#b3c5cc" font-size="18" font-weight="400" text-anchor="start" class="">Use stereo output only.</text>
+<path d="M930 787 H948 Q964 787 964 771 V710 Q964 694 980 694 H1110" stroke="#62e5d2" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="930" cy="787" r="5.6" fill="#62e5d2" stroke="#0c161d" stroke-width="2"/>
+<circle cx="1110" cy="694" r="5.6" fill="#62e5d2" stroke="#0c161d" stroke-width="2"/>
+<rect x="1006.5" y="678" width="59" height="32" rx="7" fill="#0c161d" stroke="#62e5d2" stroke-width="1.7"/>
+<text x="1036" y="700" fill="#62e5d2" font-size="17" font-weight="700" text-anchor="middle" class="">J5</text>
+<text x="1036" y="735" fill="#b3c5cc" font-size="16" font-weight="500" text-anchor="middle" class="">USB camera</text>
+<path d="M930 852 H1110" stroke="#62e5d2" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="930" cy="852" r="5.6" fill="#62e5d2" stroke="#0c161d" stroke-width="2"/>
+<circle cx="1110" cy="852" r="5.6" fill="#62e5d2" stroke="#0c161d" stroke-width="2"/>
+<rect x="990.5" y="836" width="59" height="32" rx="7" fill="#0c161d" stroke="#62e5d2" stroke-width="1.7"/>
+<text x="1020.0" y="858" fill="#62e5d2" font-size="17" font-weight="700" text-anchor="middle" class="">J6</text>
+<text x="1020.0" y="893" fill="#b3c5cc" font-size="16" font-weight="500" text-anchor="middle" class="">USB touch</text>
+<path d="M930 917 H948 Q964 917 964 933 V958 Q964 974 980 974 H1110" stroke="#62e5d2" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="930" cy="917" r="5.6" fill="#62e5d2" stroke="#0c161d" stroke-width="2"/>
+<circle cx="1110" cy="974" r="5.6" fill="#62e5d2" stroke="#0c161d" stroke-width="2"/>
+<rect x="1006.5" y="958" width="59" height="32" rx="7" fill="#0c161d" stroke="#62e5d2" stroke-width="1.7"/>
+<text x="1036" y="980" fill="#62e5d2" font-size="17" font-weight="700" text-anchor="middle" class="">J7</text>
+<text x="1036" y="1015" fill="#b3c5cc" font-size="16" font-weight="500" text-anchor="middle" class="">USB audio</text>
+<rect x="1531" y="350" width="339" height="412" rx="15" fill="#11242c" stroke="#2a414d" stroke-width="1.7"/>
+<text x="1553" y="385" fill="#62e5d2" font-size="15" font-weight="700" text-anchor="start" class="cap">CAMERA CHECKS</text>
+<text x="1553" y="425" fill="#eef5f7" font-size="23" font-weight="700" text-anchor="start" class="">Two live feeds</text>
+<text x="1553" y="458" fill="#b3c5cc" font-size="18" font-weight="400" text-anchor="start" class="">Label both USB ports.</text>
+<text x="1553" y="484" fill="#b3c5cc" font-size="18" font-weight="400" text-anchor="start" class="">Start at 720p30 MJPEG.</text>
+<text x="1553" y="510" fill="#b3c5cc" font-size="18" font-weight="400" text-anchor="start" class="">Keep microphones off.</text>
+<text x="1553" y="536" fill="#b3c5cc" font-size="18" font-weight="400" text-anchor="start" class="">Verify delivered frame rates</text>
+<text x="1553" y="562" fill="#b3c5cc" font-size="18" font-weight="400" text-anchor="start" class="">and roles after restarting.</text>
+<path d="M1553 584 H1847" stroke="#325361" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1553" y="617" fill="#ffbf45" font-size="15" font-weight="700" text-anchor="start" class="cap">REVISE BOTH CARRIERS</text>
+<text x="1553" y="650" fill="#b3c5cc" font-size="18" font-weight="400" text-anchor="start" class="">The 38 mm camera boards</text>
+<text x="1553" y="676" fill="#b3c5cc" font-size="18" font-weight="400" text-anchor="start" class="">exceed the 36 mm slots.</text>
+<text x="1553" y="702" fill="#b3c5cc" font-size="18" font-weight="400" text-anchor="start" class="">Allow space for housings,</text>
+<text x="1553" y="728" fill="#b3c5cc" font-size="18" font-weight="400" text-anchor="start" class="">plugs and lens guards.</text>
+<rect x="1531" y="781" width="339" height="252" rx="15" fill="#11242c" stroke="#2a414d" stroke-width="1.7"/>
+<text x="1553" y="814" fill="#7fb2ff" font-size="15" font-weight="700" text-anchor="start" class="cap">DISPLAY ALTERNATIVE</text>
+<text x="1553" y="851" fill="#eef5f7" font-size="23" font-weight="700" text-anchor="start" class="">Elo 2402L</text>
+<text x="1553" y="884" fill="#b3c5cc" font-size="18" font-weight="400" text-anchor="start" class="">E126288 replaces LG + IR.</text>
+<text x="1553" y="910" fill="#b3c5cc" font-size="18" font-weight="400" text-anchor="start" class="">Use J2, J6 and the Elo P3</text>
+<text x="1553" y="936" fill="#b3c5cc" font-size="18" font-weight="400" text-anchor="start" class="">adapter. Resize the opening</text>
+<text x="1553" y="962" fill="#b3c5cc" font-size="18" font-weight="400" text-anchor="start" class="">and test touch with the</text>
+<text x="1553" y="988" fill="#b3c5cc" font-size="18" font-weight="400" text-anchor="start" class="">actual protective assembly.</text>
+<rect x="535" y="1124" width="395" height="131" rx="15" fill="#272620" stroke="#64532e" stroke-width="1.7"/>
+<text x="557" y="1153" fill="#ffbf45" font-size="15" font-weight="700" text-anchor="start" class="cap">ASUP   /   AMPLIFIER ONLY</text>
+<text x="557" y="1188" fill="#eef5f7" font-size="24" font-weight="700" text-anchor="start" class="em">Regulated 5 V / 2 A</text>
+<text x="557" y="1218" fill="#b3c5cc" font-size="18" font-weight="400" text-anchor="start" class="">Check polarity and connector.</text>
+<rect x="1110" y="1124" width="389" height="131" rx="15" fill="#14222b" stroke="#2a414d" stroke-width="1.7"/>
+<text x="1132" y="1153" fill="#d7b2ff" font-size="15" font-weight="700" text-anchor="start" class="cap">E04   /   STEREO AMPLIFIER</text>
+<text x="1132" y="1188" fill="#eef5f7" font-size="23" font-weight="700" text-anchor="start" class="em">Adafruit MAX98306</text>
+<text x="1132" y="1218" fill="#b3c5cc" font-size="18" font-weight="400" text-anchor="start" class="">One speaker per channel.</text>
+<rect x="1620" y="1124" width="250" height="131" rx="15" fill="#14222b" stroke="#2a414d" stroke-width="1.7"/>
+<text x="1642" y="1153" fill="#d7b2ff" font-size="15" font-weight="700" text-anchor="start" class="cap">D05L   /   D05R</text>
+<text x="1642" y="1188" fill="#eef5f7" font-size="22" font-weight="700" text-anchor="start" class="em">Dayton CE48-4</text>
+<text x="1642" y="1218" fill="#b3c5cc" font-size="17" font-weight="400" text-anchor="start" class="">2 × 2 in  ·  4 Ω each</text>
+<path d="M930 1190 H1110" stroke="#ffbf45" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="11 9"/>
+<circle cx="930" cy="1190" r="5.6" fill="#ffbf45" stroke="#0c161d" stroke-width="2"/>
+<circle cx="1110" cy="1190" r="5.6" fill="#ffbf45" stroke="#0c161d" stroke-width="2"/>
+<rect x="990.5" y="1174" width="59" height="32" rx="7" fill="#0c161d" stroke="#ffbf45" stroke-width="1.7"/>
+<text x="1020.0" y="1196" fill="#ffbf45" font-size="17" font-weight="700" text-anchor="middle" class="">P4</text>
+<text x="1020.0" y="1231" fill="#b3c5cc" font-size="16" font-weight="500" text-anchor="middle" class="">Amplifier</text>
+<path d="M1304 1033 V1124" stroke="#d7b2ff" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="1304" cy="1033" r="5.6" fill="#d7b2ff" stroke="#0c161d" stroke-width="2"/>
+<circle cx="1304" cy="1124" r="5.6" fill="#d7b2ff" stroke="#0c161d" stroke-width="2"/>
+<rect x="1274.5" y="1062.5" width="59" height="32" rx="7" fill="#0c161d" stroke="#d7b2ff" stroke-width="1.7"/>
+<text x="1304" y="1084.5" fill="#d7b2ff" font-size="17" font-weight="700" text-anchor="middle" class="">A0</text>
+<text x="1347" y="1084.5" fill="#b3c5cc" font-size="16" font-weight="500" text-anchor="start" class="">Stereo</text>
+<path d="M1499 1163 H1620" stroke="#d7b2ff" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="1499" cy="1163" r="5.6" fill="#d7b2ff" stroke="#0c161d" stroke-width="2"/>
+<circle cx="1620" cy="1163" r="5.6" fill="#d7b2ff" stroke="#0c161d" stroke-width="2"/>
+<rect x="1530.0" y="1147" width="59" height="32" rx="7" fill="#0c161d" stroke="#d7b2ff" stroke-width="1.7"/>
+<text x="1559.5" y="1169" fill="#d7b2ff" font-size="17" font-weight="700" text-anchor="middle" class="">A1</text>
+<path d="M1499 1216 H1620" stroke="#d7b2ff" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="1499" cy="1216" r="5.6" fill="#d7b2ff" stroke="#0c161d" stroke-width="2"/>
+<circle cx="1620" cy="1216" r="5.6" fill="#d7b2ff" stroke="#0c161d" stroke-width="2"/>
+<rect x="1530.0" y="1200" width="59" height="32" rx="7" fill="#0c161d" stroke="#d7b2ff" stroke-width="1.7"/>
+<text x="1559.5" y="1222" fill="#d7b2ff" font-size="17" font-weight="700" text-anchor="middle" class="">A2</text>
+<text x="1608" y="1154" fill="#d7b2ff" font-size="14" font-weight="700" text-anchor="end" class="">L</text>
+<text x="1608" y="1207" fill="#d7b2ff" font-size="14" font-weight="700" text-anchor="end" class="">R</text>
+<rect x="0" y="1290" width="1920" height="120" rx="0" fill="#111f28" stroke="none" stroke-width="1.7"/>
+<path d="M0 1290 H1920" stroke="#2a414d" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="50" y="1327" fill="#ffbf45" font-size="15" font-weight="700" text-anchor="start" class="cap">POWER BOUNDARY</text>
+<text x="50" y="1360" fill="#eef5f7" font-size="18" font-weight="400" text-anchor="start" class="">Keep the surge strip and all five adapters outside. Route each DC output separately.</text>
+<text x="50" y="1387" fill="#b3c5cc" font-size="17" font-weight="400" text-anchor="start" class="">Check adapter spacing, output ratings, protection and plug reach before fabrication.</text>
+<path d="M900 1314 V1388" stroke="#2a414d" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="940" y="1327" fill="#62e5d2" font-size="15" font-weight="700" text-anchor="start" class="cap">SERVICE ROUTES</text>
+<text x="940" y="1360" fill="#eef5f7" font-size="18" font-weight="400" text-anchor="start" class="">W01  Signal leads     •     W02  Low-voltage feeds     •     W03  Labeled service loops</text>
+<text x="940" y="1387" fill="#b3c5cc" font-size="17" font-weight="400" text-anchor="start" class="">Verify the 10 in hub lead, strain relief, USB topology and camera bandwidth under full load.</text>
+</svg>

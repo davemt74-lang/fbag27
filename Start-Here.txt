@@ -1,3 +1,18 @@
+FOURBAG R23.1  /  ADMIN GAME BUILDER
+This full installer includes R23 gameplay and the R23.1 administration update.
+From R23, back up the site, private account folder and database. Replace
+all eleven public files, refresh Admin and use Admin > Game Builder.
+Direct link in this folder: admin.html#builder
+The court and controller keep their R23 labels. No database change is
+needed. Keep private storage in place and back up its builds folder.
+
+Choose the computer, screen and shelf layout. Select a CAD item to find
+related purchases or open Parts list for supplier links and custom prices.
+Use Build cost to set your labor, freight, tax and reserve. Engineering
+contains the wiring diagram and cut plan. Save build keeps a new private
+revision. A previous version can be opened and copied. The printed and
+CSV totals are planning estimates. Verify hardware before fabrication.
+
 FOURBAG R23  /  SINGLE GAME UNIT, ADMIN AND R22.3 GAMEPLAY
 
 This installer includes R22.3. The normal court still opens in index.html.

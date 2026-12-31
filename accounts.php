@@ -83,6 +83,14 @@ function request(): array {
         'courtPulse'=>['run','court','summary','done'], 'courtList'=>[], 'courtAction'=>['id','version','action'],
         'saveResult'=>['id','match','mode','outcome','score','bags','hits','bonus','spares','strikes']
     ];
+    if (($p->op??null)==='adminBuild23') {
+        $ops['adminBuild23']=match($p->action??null){
+            'list'=>['action'],
+            'read'=>property_exists($p,'version')?['action','id','version']:['action','id'],
+            'save'=>['action','id','version','name','config',...(property_exists($p,'total')?['total']:[])],
+            default=>['action']
+        };
+    }
     if (is_object($p) && property_exists($p,'technique')) $ops['saveProfile'][]='technique';
     if (is_object($p) && property_exists($p,'kit')) $ops['saveProfile'][]='kit';
     if (is_object($p) && property_exists($p,'brand')) $ops['saveCourt'][]='brand';
@@ -544,9 +552,115 @@ function adminDesk23(object $p,string $dir,array $db,array $user):never {
       'engine'=>$mysql?'MySQL':'Files','account'=>$users[$p->account]??null,'player'=>$players[$p->player]??null]);
 }
 
+// Single-unit estimates are private admin documents, independent of the player
+// database. Keep the builds subdirectory in every private-storage backup.
+function buildValue23(mixed $v,int $limit):bool {
+    return (is_int($v)||is_float($v))&&is_finite($v)&&$v>=0&&$v<=$limit;
+}
+function buildConfig23(mixed $c):void {
+    $fields=['host','display','shelf','prices','qty','laborHours','rate','tax','freight','reserve','notes','catalog'];
+    if(is_object($c)&&property_exists($c,'extras'))$fields[]='extras';
+    need(is_object($c)&&shape($c,$fields),'Check the build configuration fields.');
+    need(in_array($c->host,['pi','pc'],true)&&in_array($c->display,['ir','touch'],true)
+        &&in_array($c->shelf,['square','level'],true),'Check the computer, display and shelf selection.');
+    foreach(['laborHours'=>10000,'rate'=>100000,'tax'=>100,'freight'=>1000000,'reserve'=>100] as $k=>$limit){
+        need(buildValue23($c->$k,$limit),'Check labor, shipping, tax and contingency amounts.');
+    }
+    need(is_string($c->notes)&&preg_match('/^[^\x00-\x08\x0b\x0c\x0e-\x1f\x7f]{0,2000}$/uD',$c->notes)===1,
+        'Use up to 2,000 characters in build notes.');
+    need(is_string($c->catalog)&&preg_match('/^[^\p{C}]{1,64}$/uD',$c->catalog)===1,'A parts catalog version is required.');
+    foreach(['prices'=>1000000,'qty'=>10000] as $key=>$limit){
+        $map=$c->$key;
+        need(is_object($map)&&count(get_object_vars($map))<=200,'Use up to 200 catalog lines.');
+        foreach($map as $part=>$amount){
+            need(preg_match('/^[A-Za-z0-9_-]{1,32}$/D',(string)$part)===1&&
+                !in_array($part,['__proto__','constructor','prototype'],true)&&buildValue23($amount,$limit),
+                'Check each part ID, price and quantity.');
+        }
+    }
+    if(property_exists($c,'extras')){
+        need(is_array($c->extras)&&count($c->extras)<=20,'Use up to 20 custom lines.');
+        foreach($c->extras as $line){
+            need(is_object($line)&&shape($line,['name','qty','price'])&&is_string($line->name)
+                &&preg_match('/^[^\p{C}]{1,120}$/uD',trim($line->name))===1
+                &&buildValue23($line->qty,10000)&&buildValue23($line->price,1000000),
+                'Check each custom part name, quantity and price.');
+            $line->name=trim($line->name);
+        }
+    }
+}
+function adminBuild23(object $p,string $dir,array $db,array $user):never {
+    // Called by administration() after login, CSRF, admin check and the
+    // exclusive accounts.lock. Only the small index is needed when listing.
+    if(!$user['admin'])fail(403,'Administrator access required.');
+    $root=$dir.'/builds';
+    checkDir($root);
+    $index=$root.'/index.json';
+    $rows=readDiskJson($index,[]);
+    // Refuse malformed or misplaced files instead of returning unrelated private data.
+    $columns=array_flip(['id','version','name','updated','total','host','display','shelf','catalog']);
+    foreach($rows as $key=>$row){
+        if(!is_array($row)||array_diff_key($row,$columns)||array_diff_key($columns,$row)
+           ||$row['id']!==$key||!is_string($key)||preg_match('/^[a-f0-9]{32}$/D',$key)!==1
+           ||!is_int($row['version'])||$row['version']<1||!is_int($row['updated'])
+           ||!is_string($row['name'])||!is_string($row['catalog'])
+           ||!in_array($row['host'],['pi','pc'],true)||!in_array($row['display'],['ir','touch'],true)
+           ||!in_array($row['shelf'],['square','level'],true)
+           ||($row['total']!==null&&!buildValue23($row['total'],10000000000000)))
+            fail(503,'Check the private build index backup.');
+    }
+    if($p->action==='list'){
+        $items=array_values($rows);
+        // New writes go first, including edits within the same second.
+        response($db,$user,['items'=>$items]);
+    }
+    need(in_array($p->action,['read','save'],true),'Choose a builder action.');
+    $id=$p->id;
+    $new=$p->action==='save'&&$id==='';
+    need($new||(is_string($id)&&preg_match('/^[a-f0-9]{32}$/D',$id)===1),'Check the build ID.');
+    if(!$new&&!isset($rows[$id]))fail(404,'Build unavailable.');
+    $current=$new?0:$rows[$id]['version'];
+    if($p->action==='read'){
+        $version=property_exists($p,'version')?$p->version:$current;
+        need(is_int($version)&&$version>=1,'Choose a saved revision.');
+        if($version>$current)fail(404,'Build revision unavailable.');
+        $path=$root.'/'.$id.'-'.$version.'.json';
+        if(is_link($path)||!is_file($path))fail(503,'Build revision missing. Check the private backup.');
+        // Preserve empty price/quantity objects without converting them to [].
+        $saved=json_decode((string)@file_get_contents($path),false,12,JSON_THROW_ON_ERROR);
+        if(!is_object($saved)||!shape($saved,['id','version','name','updated','total','config'])
+            ||$saved->id!==$id||$saved->version!==$version||!is_string($saved->name)||!is_int($saved->updated)
+            ||($saved->total!==null&&!buildValue23($saved->total,10000000000000)))
+            fail(503,'Check the private build backup.');
+        buildConfig23($saved->config);
+        response($db,$user,['build'=>$saved]);
+    }
+    need(is_int($p->version)&&$p->version>=0,'Check the build revision.');
+    if($p->version!==$current)fail(409,'A newer build revision exists. Reopen the latest version or save a separate copy.');
+    need(is_string($p->name)&&preg_match('/^[^\p{C}]{1,80}$/uD',trim($p->name))===1,'Use a build name of 1 to 80 characters.');
+    buildConfig23($p->config);
+    // The displayed total is an estimate from the browser. It never grants a
+    // license, approves a purchase or enters a payment or accounting record.
+    $total=$p->total??null;
+    need($total===null||buildValue23($total,10000000000000),'Check the estimated total.');
+    if($new){
+        do{$id=bin2hex(random_bytes(16));}while(isset($rows[$id])||file_exists($root.'/'.$id.'-1.json'));
+    }
+    $version=$current+1;
+    $meta=['id'=>$id,'version'=>$version,'name'=>trim($p->name),'updated'=>time(),'total'=>$total];
+    $saved=$meta+['config'=>$p->config];
+    $rows=[$id=>$meta+array_intersect_key((array)$p->config,array_flip(['host','display','shelf','catalog']))]+$rows;
+    // Publish the index last. A failed write leaves all previously published
+    // revisions readable, and an uncommitted file cannot be read by version.
+    writeFileAtomic($root.'/'.$id.'-'.$version.'.json',json_encode($saved,JSON_OPTIONS));
+    writeFileAtomic($index,json_encode($rows,JSON_OPTIONS));
+    response($db,$user,['build'=>$saved]);
+}
+
 function administration(object $p,string $dir,array $db,array $user): never {
     if (!$user['admin']) fail(403, 'Administrator access required.');
     $extra = [];
+    if ($p->op === 'adminBuild23') adminBuild23($p,$dir,$db,$user);
     if ($p->op === 'adminDesk23') adminDesk23($p,$dir,$db,$user);
     if ($p->op === 'adminList') {
         $list = [];
@@ -990,7 +1104,7 @@ function run(): never {
         BagArt21::route($p,$dir,$db,$user,$lock);
     }
     if (in_array($p->op,['storageInfo','storageTest','storageEnable'],true))databaseOps($p,$dir,$db,$user);
-    if (in_array($p->op,['adminDesk23','adminList','registration','suspend','resetPassword'],true))
+    if (in_array($p->op,['adminDesk23','adminBuild23','adminList','registration','suspend','resetPassword'],true))
         administration($p,$dir,$db,$user);
     if (in_array($p->op,['venues','saveCourt','removeCourt','setStaff'],true)) venueSettings($dir,$db,$user,$p);
     if (in_array($p->op,['courtList','courtPulse','courtAction'],true)) opsRequest($dir,$db,$user,$p);
