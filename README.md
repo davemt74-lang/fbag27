@@ -1,10 +1,18 @@
-# Fourbag R22.1
+# Fourbag R22.2
 
 Fourbag is a 3D beanbag game for one to four players. Play 10 Frame, 35 High or Astro, practice with a phone in Throw Lab, or share a live spectator view of a physical board.
 
-**[Full installer](https://github.com/davemt74-lang/fbag27/releases/download/R22.1/Fourbag-R22.1-Full-Install.zip)** · [Release and test results](tests/R22.1.md) · [Six-area scorecard](tests/R22.md) · [Installation and play guide](Start-Here.txt)
+**[Full installer](https://github.com/davemt74-lang/fbag27/releases/download/R22.2/Fourbag-R22.2-Full-Install.zip)** · [Release and test results](tests/R22.2.md) · [Previous release](tests/R22.1.md) · [Installation and play guide](Start-Here.txt)
 
-R22.1 is a prerelease on `development/r22`. It keeps the R21.3 throw model, scoring and Easy throws option. It adds private phone feedback, more detailed throw review, reconnect support and a landing-based presentation for camera games.
+R22.2 is a prerelease on `development/r22`. It keeps the R21.3 throw model, scoring and Easy throws option. It adds private phone feedback, more detailed throw review, reconnect support and a landing-based presentation for camera games.
+
+### What to try in R22.2
+
+- Turn on **Shot stats** in the phone player menu. Check energy, bag joules, wrist speed and signed release timing during play. The settled card adds roll, launch angle, speed and spin. Reopen **Last shot** to see arm speed, momentum and efficiency. **Coaching** works independently.
+- With **Side** selected in Throw Lab, swing with a level phone. Compare this with a small wrist adjustment and a wide rotating backswing. The avatar uses a separate visual pose for the elbow, shoulder, hips, knees and balance arm.
+- From the phone’s arm icon, try **Learn my avatar range**. Review three practice sweeps before applying a visual adjustment. Undo or clear it at any time. The Grip marker shows your locked aim.
+- Use **Motion** to pause on each part of the backswing. Compare raw and mapped tilt, arm target and visible wrist. Shading marks missing or stale samples. Turn off **Keep motion in this tab** to clear recordings. Use **Save motion JSON** for the selected trace. Compare labels fallback animation as reconstructed.
+- For camera play, the court prepares a likely path from the tracked landing. It keeps the score hidden through the approach and shows the result at contact. A second view can improve the stance estimate. This animation has no effect on the official score.
 
 ### Starting pose and live arm
 
@@ -14,7 +22,7 @@ For a personalized forward hold, reopen the arm icon after Arm down and choose *
 
 In Throw Lab, choose Side. Raise your forearm, lower it and swing back without Grip. The live wrist continues past the old 43° limit. A separate preview coordinate drives the avatar while the existing throw samples drive release and scoring.
 
-### Phone fixes in R22.1
+### Phone alignment
 
 The phone stays at 1× during normal touch play, including repeated taps, pinch gestures and account entry. The controller still adjusts to portrait and landscape. Open menus scroll with one finger.
 
@@ -22,7 +30,7 @@ After a saved step or turn, the previous release marker clears and the live guid
 
 ## Installation
 
-- **Upgrade** — Finish the current game. Back up the document root, private folder and database. Extract all nine files together into the document root. Leave the private directory and database in place. Upgrades from R21.3 or R22 require no schema change. Remove the uploaded ZIP, clear cached HTML and open `index.html?v=22.1`. Check for R22.1 on both devices and scan fresh player QR codes.
+- **Upgrade** — Finish the current game. Back up the document root, private folder and database. Extract all nine files together into the document root. Leave the private directory and database in place. Upgrades from R21.3 or R22 require no schema change. Remove the uploaded ZIP, clear cached HTML and open `index.html?v=22.2`. Check for R22.2 on both devices and scan fresh player QR codes.
 - **Fresh install** — Use an HTTPS host with PHP 8.1 or later, PDO MySQL and file sessions. Create an empty database and a dedicated user. Upload the nine files and visit `install.php` to check the connection and create the first administrator. Keep the site private until setup finishes.
 - **Rollback** — Restore the backed-up public files together between games. Keep existing player data and issue new links. Keep `.fourbag-private` outside the document root and out of version control.
 
@@ -56,4 +64,10 @@ git show 6fade36a6468e370c0e95e1c7e9912b3ce1291d6:index.html > "$baseline/index.
 bash tests/check.sh "$baseline"
 git show R22:index.html > "$baseline/index.html"
 node tests/alignment221.js index.html phone.html "$baseline/index.html"
+git show R22.1:index.html > "$baseline/index.html"
+node tests/visual222.js . "$baseline"
+node tests/cal222.js .
+node tests/cam222.js .
+node tests/stats222.js .
+php tests/stats222.php .
 ```

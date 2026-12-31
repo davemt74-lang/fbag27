@@ -1,4 +1,4 @@
-FOURBAG R22.1  /  LIVE ARM, PHONE ALIGNMENT AND SCALE
+FOURBAG R22.2  /  PHONE STATS, BODY MOTION AND THROW REVIEW
 
 UPDATING A COURT THAT IS ALREADY INSTALLED
 
@@ -10,16 +10,56 @@ UPDATING A COURT THAT IS ALREADY INSTALLED
    Keep the current storage settings. R16 through R22 installations
    need no database changes or second install.
 3. Close old controller tabs. Hard-refresh the desktop court, confirm
-   R22.1 in its tab title and create new player links. If your host
+   R22.2 in its tab title and create new player links. If your host
    caches HTML, clear the cached index.html and phone.html as well.
    Scan the new QR for each player. Keep these links private.
-   If the old court is still open, load index.html?v=22.1 in the same
+   If the old court is still open, load index.html?v=22.2 in the same
    folder. Check the tab title before playing. No reinstall is needed.
 
-R22.1  /  PHONE ALIGNMENT AND SCALE
+FIRST TEST  /  THROW LAB AT 15 FT
 
-Close the previous controller tab. The new QR link includes v=22.1.
-Check for R22.1 below the Fourbag logo. The controller locks page zoom
+Open the player icon on the phone. Enable Shot stats. Coaching is a
+separate switch. Hold Grip for a swing and lift only your thumb. The
+readout follows your swing, then shows the launch and a confirmed card
+after landing. Last shot in the player menu brings that card back with
+arm speed, momentum and efficiency. Energy is the relative percentage.
+Bag energy is in joules. Wrist speed is in degrees per second. Roll is
+the angle in degrees. A negative timing value is early and a positive
+value is late. Small offsets can still be inside your release window.
+
+Choose Side on the court. Capture Arm down once. Ready is optional.
+Check the new Grip lock marker against the moving aim point. In Throw
+Lab, choose the arm icon and Learn my avatar range to try three easy,
+unscored sweeps. Check the measured range before choosing Use for my
+avatar. This changes the displayed range only. Undo or clear it from
+the same screen. A saved range is local to this browser and profile.
+If motion stops after switching apps, follow the resume or retake cue.
+
+Try a gentle backward carry with the phone level, then a rotating
+backswing. Hold for a second and return. A phone can suggest a carry
+from acceleration. It cannot measure the exact location of your elbow.
+
+Open Motion beside Compare. Select a throw or preview and drag on the
+chart. Blue and violet show phone tilt before and after mapping. Gold
+and teal compare the intended arm angle with the rendered wrist. Check
+shaded gaps before recalibrating. Timing between the court receiving a
+throw and drawing it does not measure the physical screen delay.
+
+Throw Lab keeps a short local motion history. Uncheck Keep motion in
+this tab to clear the history and stop recording. Compare uses a
+reconstruction where recorded motion is missing. Save motion JSON
+exports the selected trace with a field guide. Setup motion diagnostics
+includes summaries. No motion history is sent to spectators.
+
+With a physical board, a provisional trajectory can be prepared while
+the bag settles. The court confirms the result before playing the throw.
+The scoreboard reveals it at contact. A weak view uses a conservative
+estimate. Corrections and late arrivals do not trigger a second throw.
+
+R22.2  /  PHONE ALIGNMENT AND SCALE
+
+Close the previous controller tab. The new QR link includes v=22.2.
+Check for R22.2 below the Fourbag logo. The controller locks page zoom
 at 1x. You can still turn the phone and scroll within an open sheet.
 
 Use Step or Rotate, or open Align and choose Apply alignment. Wait for
@@ -35,13 +75,13 @@ turn. Stance is per player for this match. To check the guide, step
 left, use Face center, apply and then reopen Align. Your starting point
 should stay on the left and the turn should be to the right.
 
-R22.1  /  CHECK THE LIVE ARM
+R22.2  /  CHECK THE LIVE ARM
 
 In Throw Lab, choose Side and enable Motion on your phone. Capture Arm
 down once. The animated guide mirrors your throwing hand. Without Grip,
 raise your forearm, lower it to your side and swing back gently. Watch
 the wrist continue behind you. The avatar uses the wider motion range
-only for live display. Throw power, release timing and scoring are unchanged.
+for display and local review. Throw power, release timing and scoring are unchanged.
 
 For a personalized bent-elbow pose tap the arm icon and choose Ready.
 The second measurement is optional. See Starting pose for both steps.
@@ -49,7 +89,7 @@ The second measurement is optional. See Starting pose for both steps.
 R22  /  THROW FEEDBACK AND CAMERA PLAY
 
 On the phone, open the player menu. Coaching gives one cue and Shot stats
-shows the result, energy, speed, wrist roll, launch angle and spin. Both
+shows live readings, then the confirmed result and release metrics. Both
 start on. Each switch works on its own. Preferences stay in this browser
 for the saved player or guest seat. A dash means the reading is unavailable.
 A Touch throw has no measured wrist roll.

@@ -36,9 +36,25 @@ function reject(int $status, string $msg): void {
 
 // Private host receipts live beside the relay state. Never embed the
 // collection in a player-facing state, even on an idle or completed turn.
+function validStats222($m,bool $preview=false): bool {
+    $fields=['energy','joules','arm','wristRate','timing','band','momentum','efficiency'];
+    if($preview)$fields=array_merge($fields,['stamp','practice','phase']);
+    if(!hasFields($m,$fields)||!in_array($m->band,[null,'idle','back','drive','open','late','brake'],true))return false;
+    if($preview&&(!integer($m->stamp,0,MAX_SEQ)||!is_bool($m->practice)||
+        !in_array($m->phase,['Set','Hold','Backswing','Drive','Brake'],true)))return false;
+    foreach (['energy'=>[0,241],'joules'=>[0,40],'arm'=>[0,12],'wristRate'=>[0,2000],
+        'timing'=>[-220,220],'momentum'=>[0,100],'efficiency'=>[0,100]] as $key=>$limits)
+        if($m->$key!==null&&!validRanges($m,[$key=>$limits]))return false;
+    return true;
+}
 function validReceipt22($r,int $i): bool {
     if ($r===null) return true;
-    if (!hasFields($r,['id','phase','player','bag','zone','score','feedback']) ||
+    $fields=['id','phase','player','bag','zone','score','feedback'];
+    if(is_object($r)&&property_exists($r,'launch222')){
+        if(!in_array($r->phase??null,['accepted','settled'],true)||!validStats222($r->launch222))return false;
+        $fields[]='launch222';
+    }
+    if (!hasFields($r,$fields) ||
         !is_string($r->id) || !preg_match('/^[a-f0-9]{24}$/D',$r->id) || $r->player!==$i ||
         !in_array($r->phase,['accepted','settled','canceled','unresolved'],true) ||
         !integer($r->bag,1,4) || $r->zone!==null&&!integer($r->zone,-1,4) ||
@@ -247,6 +263,14 @@ function validTurn($s, int $count): bool {
             $fields[]='mark202';
         }
     }
+    if (property_exists($s,'preview222')) {
+        if(!validStats222($s->preview222,true)||($s->ready??false)!==true||isset($s->cal))return false;
+        $fields[]='preview222';
+    }
+    if (property_exists($s,'lab222')) {
+        if ($s->lab222!==true)return false;
+        $fields[]='lab222';
+    }
     if (property_exists($s,'window19')) {
         if (!hasFields($s->window19,['offset','width']) || !validRanges($s->window19,['offset'=>[-220,220],'width'=>[22,48]]) || isset($s->cal))return false;
         $fields[]='window19';
@@ -351,6 +375,14 @@ function validValues($s, array $ranges, bool $swing = false): bool {
         $fields[]='stroke';
     }
     // Visual position belongs only to live phone previews, never a throw.
+    if (property_exists($s,'view222')) {
+        if (!$swing || !isset($s->arc221) || !is_array($s->view222) || count($s->view222)!==6) return false;
+        foreach ([[-1500,1600],[-1000,1000],[0,240],[0,2000],[-220,220],[-2000,2000]] as $i=>$bounds) {
+            $n=$s->view222[$i]??null;
+            if (!is_int($n) || $n<$bounds[0] || $n>$bounds[1]) return false;
+        }
+        $fields[]='view222';
+    }
     if (property_exists($s,'arc221')) {
         if (!$swing || !isset($s->flow19) || !validRanges($s,['arc221'=>[-150,160]]))return false;
         $fields[]='arc221';
@@ -719,7 +751,7 @@ function relay(): void {
         $status['hostAgeMs']=max(0,(int)round(($now-$game->updated)*1000));
         if ($old && $i!==$old->player) {
             $status['state']=clone $old;
-            unset($status['state']->window19,$status['state']->mark202,$status['state']->ack202);
+            unset($status['state']->preview222,$status['state']->window19,$status['state']->mark202,$status['state']->ack202);
         }
         if (isset($game->hands[$i])) $status['hand'] = $game->hands[$i];
         if (isset($game->bindings[$i])) {
@@ -809,6 +841,9 @@ function relay(): void {
     }
     $game->seen[$i] = $now;
     writeState($file,(array)$game);
+    // The active seat was checked above. Reuse the existing swing reply.
+    if($p->op==='swing'&&$p->pose!==null&&isset($old->preview222))
+        sendJson(['ok'=>true,'preview222'=>$old->preview222]);
     sendJson(['ok'=>true]);
 }
 
